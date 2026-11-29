@@ -2562,6 +2562,49 @@
   </script>
   
   
+  <script>
+(function () {
+  function stripPriceText(str) {
+    return (str || "")
+      .replace(/\s*\((From|Desde|A partir de)\s*\$[^)]*\)\s*/gi, " — Call for Quote")
+      .replace(/\s*(From|Desde|A partir de)\s*\$[\d,.]+(\s*\+\s*tax)?/gi, "Call for Quote")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function cleanSelectAndStatus() {
+    document.querySelectorAll("select option").forEach((opt) => {
+      if (opt.value && /\$/.test(opt.value)) {
+        opt.value = stripPriceText(opt.value);
+      }
+      if (opt.textContent && /\$/.test(opt.textContent)) {
+        opt.textContent = stripPriceText(opt.textContent);
+      }
+    });
+
+    const statusBox = document.getElementById("cbStatus");
+    if (statusBox && /\$/.test(statusBox.textContent || "")) {
+      const walker = document.createTreeWalker(statusBox, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && /\$/.test(node.nodeValue)) {
+          node.nodeValue = stripPriceText(node.nodeValue);
+        }
+      }
+    }
+  }
+
+  cleanSelectAndStatus();
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.tagName === "SELECT") {
+      cleanSelectAndStatus();
+    }
+  });
+  document.addEventListener("click", () => {
+    setTimeout(cleanSelectAndStatus, 30);
+  });
+})();
+  </script>
   
   
 </body>
