@@ -1,0 +1,1237 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felito &amp; Brothers Auto Repair | 242 Park Ave, Newark, NJ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Dark garage design tokens: slate/charcoal surfaces with amber & copper accents */
+    :root {
+      --bg-base: #0B0F17;
+      --bg-panel: #131A26;
+      --bg-panel-alt: #192232;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-amber: #F59E0B;
+      --accent-copper: #EA580C;
+      --border-subtle: #243044;
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(245, 158, 11, 0.12), transparent 36%),
+        radial-gradient(circle at 14% 26%, rgba(234, 88, 12, 0.09), transparent 40%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Script display typography for shop name and section headings */
+    .font-script {
+      font-family: 'Caveat', cursive, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* 3D pointer tilt cards */
+    .tilt-wrap {
+      perspective: 1000px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transform: rotateX(0deg) rotateY(0deg);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease;
+      will-change: transform;
+    }
+
+    .tilt-card.is-tilting {
+      transition: transform 55ms linear, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    /* Responsive 360-degree 3D canvas */
+    #bay-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #bay-3d-canvas.is-dragging {
+      cursor: grabbing;
+    }
+
+    @media (min-width: 640px) {
+      #bay-3d-canvas {
+        height: 410px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .tilt-card {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Subtle Demo Concept Notice -->
+  <div role="region" aria-label="Concept Preview Notice" class="bg-[#111827] border-b border-[#1E293B] text-[#CBD5E1] px-4 py-2 text-xs">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span data-i18n="conceptBadge" class="rounded bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+          Concept Preview
+        </span>
+        <span data-i18n="conceptBannerText">
+          Custom Website Concept for Felito &amp; Brothers Auto Repair &bull; 242 Park Ave, Newark, NJ 07107
+        </span>
+      </div>
+      <span data-i18n="conceptTagRight" class="text-[11px] font-semibold text-[#F59E0B]">
+        Newark, NJ Auto Shop Demo
+      </span>
+    </div>
+  </div>
+
+  <!-- Header with Shop Name, Language Switcher & One-Tap Call Button -->
+  <header class="sticky top-0 z-40 bg-[#0B0F17]/92 backdrop-blur-md border-b border-[#243044]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <!-- Custom inline SVG wheel emblem (zero external images) -->
+        <span class="w-9 h-9 rounded-lg bg-[#131A26] border border-[#2C3A52] text-[#F59E0B] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3.5" class="text-[#EA580C]" />
+            <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <span class="font-script block font-bold text-2xl sm:text-[26px] text-white leading-none">
+            Felito &amp; Brothers Auto Repair
+          </span>
+          <span class="block text-[11px] font-semibold tracking-wide text-[#94A3B8] mt-0.5">
+            242 Park Ave, Newark, NJ 07107
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary sections" class="hidden lg:flex items-center gap-5 text-sm font-semibold text-[#CBD5E1]">
+        <a href="#bay-360" data-i18n="navBay" class="hover:text-[#F59E0B] transition-colors">360° Car &amp; Lift</a>
+        <a href="#services" data-i18n="navServices" class="hover:text-[#F59E0B] transition-colors">Services &amp; Callback</a>
+        <a href="#location-contact" data-i18n="navContact" class="hover:text-[#F59E0B] transition-colors">Location &amp; Hours</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Language Switcher: EN / ES / PT / FR -->
+        <div id="lang-switcher" role="group" aria-label="Language switcher" class="inline-flex items-center rounded-lg bg-[#131A26] border border-[#2A384F] p-0.5">
+          <button type="button" data-lang="en" aria-pressed="true" class="lang-btn rounded-md px-2 py-1 text-[11px] font-extrabold bg-[#F59E0B] text-[#0B0F17] transition-colors cursor-pointer">
+            EN
+          </button>
+          <button type="button" data-lang="es" aria-pressed="false" class="lang-btn rounded-md px-2 py-1 text-[11px] font-bold text-[#CBD5E1] hover:text-white transition-colors cursor-pointer">
+            ES
+          </button>
+          <button type="button" data-lang="pt" aria-pressed="false" class="lang-btn rounded-md px-2 py-1 text-[11px] font-bold text-[#CBD5E1] hover:text-white transition-colors cursor-pointer">
+            PT
+          </button>
+        </div>
+
+        <a
+          href="tel:9734977300"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#EA580C] to-[#F59E0B] hover:brightness-110 text-[#0B0F17] font-extrabold text-xs sm:text-sm px-3.5 py-2 transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span data-i18n="callBtnPrefix">Call</span>
+          <span>(973) 497-7300</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Above-the-Fold Hero + Quick Symptom Checker -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-8 sm:pt-11 sm:pb-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-7">
+          <div class="inline-flex flex-wrap items-center gap-2 mb-2.5">
+            <span data-i18n="heroLocationTag" class="text-xs font-extrabold uppercase tracking-widest text-[#F59E0B]">
+              Felito &amp; Brothers Auto Repair &bull; 242 Park Ave, Newark, NJ 07107
+            </span>
+          </div>
+
+          <h1 data-i18n="heroTitle" class="font-script text-4xl sm:text-6xl font-bold text-white leading-[1.02] mb-3">
+            Reliable Auto Repair in Newark, NJ
+          </h1>
+
+          <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-[#CBD5E1] leading-relaxed max-w-xl mb-5">
+            Brakes &amp; rotors, hood &amp; engine diagnostics, suspension &amp; underbody work, oil &amp; fluids, battery &amp; charging, and AC &amp; cooling—right on Park Ave in Newark with fast phone quotes and callback requests.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="tel:9734977300"
+              class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#EA580C] to-[#F59E0B] hover:brightness-110 text-[#0B0F17] font-extrabold text-sm px-5 py-3 transition-all"
+            >
+              <span data-i18n="heroCallCta">Call (973) 497-7300</span>
+            </a>
+            <a
+              href="https://maps.google.com/?q=242+Park+Ave+Newark+NJ+07107"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="heroDirectionsCta"
+              class="inline-flex items-center justify-center rounded-lg bg-[#131A26] hover:bg-[#1A2436] text-[#F8FAFC] font-bold text-sm px-5 py-3 border border-[#2A384F] transition-colors"
+            >
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Symptom Checker Synced with Car Zones & Callback Helper -->
+        <div class="lg:col-span-5 rounded-xl bg-[#131A26] border border-[#243044] p-4 sm:p-5 shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h2 data-i18n="symptomHeading" class="text-xs font-extrabold uppercase tracking-wider text-[#F59E0B]">
+              Symptom Checker
+            </h2>
+            <span data-i18n="symptomSyncNote" class="text-[11px] font-medium text-[#94A3B8]">
+              Syncs 3D car &amp; callback
+            </span>
+          </div>
+
+          <div id="symptom-pills" class="flex flex-wrap gap-1.5 mb-3.5" role="group" aria-label="Vehicle symptoms">
+            <button
+              type="button"
+              data-zone="brakes"
+              data-service-key="brakes"
+              aria-pressed="true"
+              data-i18n="symBrakes"
+              class="sym-pill rounded-md px-2.5 py-1.5 text-xs font-bold bg-[#F59E0B] text-[#0B0F17] transition-colors cursor-pointer"
+            >
+              Grinding / Squealing Brakes
+            </button>
+            <button
+              type="button"
+              data-zone="engine"
+              data-service-key="diagnostics"
+              aria-pressed="false"
+              data-i18n="symEngine"
+              class="sym-pill rounded-md px-2.5 py-1.5 text-xs font-bold bg-[#192232] text-[#E2E8F0] border border-[#2B3950] hover:border-[#F59E0B] transition-colors cursor-pointer"
+            >
+              Check Engine / Rough Idle
+            </button>
+            <button
+              type="button"
+              data-zone="suspension"
+              data-service-key="suspension"
+              aria-pressed="false"
+              data-i18n="symSuspension"
+              class="sym-pill rounded-md px-2.5 py-1.5 text-xs font-bold bg-[#192232] text-[#E2E8F0] border border-[#2B3950] hover:border-[#F59E0B] transition-colors cursor-pointer"
+            >
+              Clunking / Pulling Over Bumps
+            </button>
+            <button
+              type="button"
+              data-zone="electrical"
+              data-service-key="battery"
+              aria-pressed="false"
+              data-i18n="symElectrical"
+              class="sym-pill rounded-md px-2.5 py-1.5 text-xs font-bold bg-[#192232] text-[#E2E8F0] border border-[#2B3950] hover:border-[#F59E0B] transition-colors cursor-pointer"
+            >
+              Slow Crank / Dim Lights
+            </button>
+          </div>
+
+          <div aria-live="polite" class="rounded-lg bg-[#0B0F17] border border-[#233046] p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="hero-recommended-repair" class="text-xs sm:text-sm font-extrabold text-[#F59E0B]">
+                Recommended: Brakes &amp; Rotors
+              </span>
+              <span id="hero-zone-tag" class="text-[11px] font-semibold text-[#FDBA74]">
+                Front Wheel &amp; Brakes
+              </span>
+            </div>
+            <p id="hero-recommended-note" class="text-xs text-[#CBD5E1] mt-1 leading-relaxed">
+              Brake pad, rotor, and caliper inspection plus replacement for safe stopping and quiet braking.
+            </p>
+            <div class="mt-3 pt-2.5 border-t border-[#1C2638] flex items-center justify-between gap-2">
+              <button
+                type="button"
+                id="jump-to-callback-btn"
+                data-i18n="goToCallbackBtn"
+                class="text-xs font-bold text-[#F8FAFC] hover:text-[#F59E0B] underline cursor-pointer"
+              >
+                Go to Callback Helper
+              </button>
+              <a
+                href="tel:9734977300"
+                data-i18n="callShopShort"
+                class="rounded-md bg-[#EA580C] hover:bg-[#F59E0B] text-white hover:text-[#0B0F17] font-bold text-xs px-3 py-1.5 transition-colors"
+              >
+                Call Shop
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 360° Rotatable Shaded 3D Sedan & Two-Post Lift with Clickable Car Zones -->
+    <section id="bay-360" aria-labelledby="bay-360-heading" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 border-t border-[#1E293B]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
+        <div>
+          <p data-i18n="bayKicker" class="text-xs font-bold uppercase tracking-widest text-[#F59E0B]">
+            Interactive 360° Car &amp; Lift
+          </p>
+          <h2 id="bay-360-heading" data-i18n="bayHeading" class="font-script text-3xl sm:text-5xl font-bold text-white leading-none mt-1">
+            Drag 360° or Tap a Car Zone
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="mode-toggle-btn"
+            aria-pressed="false"
+            class="rounded-lg bg-[#192232] hover:bg-[#222F45] text-[#F8FAFC] border border-[#2C3B54] font-bold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+          >
+            Mode: Orbit
+          </button>
+          <button
+            type="button"
+            id="spin-toggle-btn"
+            aria-pressed="false"
+            class="rounded-lg bg-[#192232] hover:bg-[#222F45] text-[#F8FAFC] border border-[#2C3B54] font-bold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+          >
+            360° Spin: Off
+          </button>
+          <button
+            type="button"
+            id="reset-view-btn"
+            data-i18n="resetViewBtn"
+            class="rounded-lg bg-[#EA580C] hover:bg-[#F59E0B] text-white hover:text-[#0B0F17] font-bold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+          >
+            Reset View
+          </button>
+        </div>
+      </div>
+
+      <!-- System Filter Bar -->
+      <div id="system-filter-bar" class="flex flex-wrap items-center gap-1.5 mb-3" role="group" aria-label="3D inspection system filter">
+        <button type="button" data-system="all" aria-pressed="true" data-i18n="sysAll" class="sys-btn rounded-lg px-3 py-1.5 text-xs font-extrabold bg-[#F59E0B] text-[#0B0F17] transition-colors cursor-pointer">
+          All Systems
+        </button>
+        <button type="button" data-system="brakes-suspension" aria-pressed="false" data-i18n="sysBrakesSusp" class="sys-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-[#131A26] text-[#CBD5E1] border border-[#253349] hover:border-[#F59E0B] transition-colors cursor-pointer">
+          Brakes &amp; Suspension
+        </button>
+        <button type="button" data-system="engine-cooling" aria-pressed="false" data-i18n="sysEngineCool" class="sys-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-[#131A26] text-[#CBD5E1] border border-[#253349] hover:border-[#F59E0B] transition-colors cursor-pointer">
+          Engine &amp; Cooling
+        </button>
+        <button type="button" data-system="electrical-lighting" aria-pressed="false" data-i18n="sysElectrical" class="sys-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-[#131A26] text-[#CBD5E1] border border-[#253349] hover:border-[#F59E0B] transition-colors cursor-pointer">
+          Electrical &amp; Lighting
+        </button>
+      </div>
+
+      <!-- Clickable Car Zone Selector Buttons (5 distinct zones) -->
+      <div id="car-zone-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-4" role="group" aria-label="Clickable car zones">
+        <button
+          type="button"
+          data-zone="brakes"
+          aria-pressed="true"
+          class="zone-btn text-left rounded-xl px-3.5 py-2.5 bg-[#F59E0B] text-[#0B0F17] transition-all cursor-pointer shadow-sm"
+        >
+          <span data-zone-title="brakes" class="block text-xs font-extrabold">Front Brakes &amp; Wheel</span>
+          <span data-zone-sub="brakes" class="block text-[11px] font-semibold opacity-85 mt-0.5">Rotors, pads &amp; alloy</span>
+        </button>
+
+        <button
+          type="button"
+          data-zone="engine"
+          aria-pressed="false"
+          class="zone-btn text-left rounded-xl px-3.5 py-2.5 bg-[#131A26] text-[#F8FAFC] border border-[#253349] hover:border-[#F59E0B] transition-all cursor-pointer"
+        >
+          <span data-zone-title="engine" class="block text-xs font-extrabold">Front Hood &amp; Engine Bay</span>
+          <span data-zone-sub="engine" class="block text-[11px] text-[#94A3B8] mt-0.5">Diagnostics, oil &amp; cooling</span>
+        </button>
+
+        <button
+          type="button"
+          data-zone="suspension"
+          aria-pressed="false"
+          class="zone-btn text-left rounded-xl px-3.5 py-2.5 bg-[#131A26] text-[#F8FAFC] border border-[#253349] hover:border-[#F59E0B] transition-all cursor-pointer"
+        >
+          <span data-zone-title="suspension" class="block text-xs font-extrabold">Suspension &amp; Underbody</span>
+          <span data-zone-sub="suspension" class="block text-[11px] text-[#94A3B8] mt-0.5">Struts, arms &amp; lift</span>
+        </button>
+
+        <button
+          type="button"
+          data-zone="electrical"
+          aria-pressed="false"
+          class="zone-btn text-left rounded-xl px-3.5 py-2.5 bg-[#131A26] text-[#F8FAFC] border border-[#253349] hover:border-[#F59E0B] transition-all cursor-pointer"
+        >
+          <span data-zone-title="electrical" class="block text-xs font-extrabold">Headlights &amp; Battery/Electrical</span>
+          <span data-zone-sub="electrical" class="block text-[11px] text-[#94A3B8] mt-0.5">Battery, charging &amp; lamps</span>
+        </button>
+
+        <button
+          type="button"
+          data-zone="rearExhaust"
+          aria-pressed="false"
+          class="zone-btn text-left rounded-xl px-3.5 py-2.5 bg-[#131A26] text-[#F8FAFC] border border-[#253349] hover:border-[#F59E0B] transition-all cursor-pointer"
+        >
+          <span data-zone-title="rearExhaust" class="block text-xs font-extrabold">Rear Brakes &amp; Exhaust</span>
+          <span data-zone-sub="rearExhaust" class="block text-[11px] text-[#94A3B8] mt-0.5">Rear discs, tail &amp; pipe</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-[#131A26] border border-[#243044] p-3 sm:p-5 shadow-xl">
+        <div class="relative rounded-xl overflow-hidden border border-[#1F2A3D] bg-[#090D14]">
+          <canvas
+            id="bay-3d-canvas"
+            aria-label="Interactive 360-degree 3D shaded sedan on two-post garage lift with clickable repair zones"
+          ></canvas>
+        </div>    function updateAllUI() {
+      const t = I18N[state.lang] || I18N.en;
+      document.documentElement.lang = state.lang;
+      document.title = t.pageTitle;
+
+      // Static localized text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      // Language button active states
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang') === state.lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      // Layer filter pills
+      const filterRow = document.getElementById('layerFilterRow');
+      filterRow.innerHTML = '';
+      t.layers.forEach(layer => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-pill' + (state.layer === layer.id ? ' active' : '');
+        btn.setAttribute('aria-pressed', String(state.layer === layer.id));
+        btn.textContent = layer.label;
+        btn.addEventListener('click', () => {
+          state.layer = layer.id;
+          // If current selected zone is hidden by filter, pick first visible zone
+          const visible = getVisibleZones();
+          if (visible.length && !visible.some(z => z.id === state.selectedZoneId)) {
+            selectZone(visible[0].id, false);
+          } else {
+            updateAllUI();
+          }
+        });
+        filterRow.appendChild(btn);
+      });
+
+      // Mode buttons (Orbit / Inspect)
+      const orbitBtn = document.getElementById('modeOrbitBtn');
+      const inspectBtn = document.getElementById('modeInspectBtn');
+      orbitBtn.classList.toggle('active', state.mode === 'orbit');
+      orbitBtn.setAttribute('aria-pressed', String(state.mode === 'orbit'));
+      inspectBtn.classList.toggle('active', state.mode === 'inspect');
+      inspectBtn.setAttribute('aria-pressed', String(state.mode === 'inspect'));
+
+      // Spin button active state
+      const spinBtn = document.getElementById('spinToggleBtn');
+      spinBtn.classList.toggle('active', state.autoSpin);
+      spinBtn.setAttribute('aria-pressed', String(state.autoSpin));
+
+      // Symptom chips
+      const symptomRow = document.getElementById('symptomRow');
+      symptomRow.innerHTML = '';
+      ZONES.forEach(z => {
+        const zt = t.zones[z.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = state.selectedZoneId === z.id;
+        btn.className = 'symptom-chip' + (isSelected ? ' active' : '');
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.innerHTML = `<span class="chip-dot"></span><span>${zt.symptom}</span>`;
+        btn.addEventListener('click', () => {
+          selectZone(z.id, true);
+        });
+        symptomRow.appendChild(btn);
+      });
+
+      // Active zone card & quick pin buttons
+      const activeZone = ZONES.find(z => z.id === state.selectedZoneId) || ZONES[0];
+      const activeZT = t.zones[activeZone.id];
+      document.getElementById('activeZoneTitle').textContent = activeZT.title;
+      document.getElementById('activeZoneService').textContent = `${t.recommendedPrefix}: ${activeZT.service}`;
+      document.getElementById('activeZoneDesc').textContent = activeZT.desc;
+
+      const pinQuickRow = document.getElementById('pinQuickRow');
+      pinQuickRow.innerHTML = '';
+      ZONES.forEach(z => {
+        const zt = t.zones[z.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pin-quick-btn' + (z.id === state.selectedZoneId ? ' active' : '');
+        btn.textContent = zt.shortLabel;
+        btn.addEventListener('click', () => {
+          selectZone(z.id, true);
+        });
+        pinQuickRow.appendChild(btn);
+      });
+
+      // Callback form placeholders, select options, and smart default message
+      const nameInput = document.getElementById('cbName');
+      const phoneInput = document.getElementById('cbPhone');
+      const issueSelect = document.getElementById('cbIssue');
+      const notesInput = document.getElementById('cbNotes');
+
+      nameInput.placeholder = t.cbNamePh;
+      phoneInput.placeholder = t.cbPhonePh;
+      notesInput.placeholder = t.cbNotesPh;
+
+      issueSelect.innerHTML = '';
+      ZONES.forEach(z => {
+        const opt = document.createElement('option');
+        opt.value = z.id;
+        opt.textContent = t.zones[z.id].service;
+        opt.selected = z.id === state.selectedZoneId;
+        issueSelect.appendChild(opt);
+      });
+
+      if (!state.userEditedNotes) {
+        notesInput.value = t.cbDefaultNote(activeZT.symptom, activeZT.service);
+      }
+
+      // Refresh confirmation banner text if already submitted
+      if (state.callbackSubmitted) {
+        const statusEl = document.getElementById('cbStatus');
+        statusEl.textContent = t.cbConfirmed(
+          nameInput.value.trim(),
+          phoneInput.value.trim(),
+          t.zones[issueSelect.value].service
+        );
+      }
+
+      // 3D Tilt Services Grid
+      const servicesGrid = document.getElementById('servicesGrid');
+      servicesGrid.innerHTML = '';
+      ZONES.forEach(z => {
+        const zt = t.zones[z.id];
+        const isSelected = state.selectedZoneId === z.id;
+        const card = document.createElement('article');
+        card.className = 'tilt-card service-card' + (isSelected ? ' selected-service' : '');
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${zt.service} — ${zt.symptom}`);
+        card.innerHTML = `
+          <div class="tilt-sheen"></div>
+          <div class="service-top">
+            <span class="service-tag">${zt.tag}</span>
+            <span class="service-zone-badge">${zt.shortLabel}</span>
+          </div>
+          <h3>${zt.service}</h3>
+          <p class="service-symptom">${zt.symptom}</p>
+          <p class="service-copy">${zt.desc}</p>
+          <div class="service-cta-row">
+            <span>${t.selectServiceCta}</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        `;
+
+        const triggerServiceSelect = () => {
+          selectZone(z.id, false);
+          document.getElementById('callbackSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+
+        card.addEventListener('click', triggerServiceSelect);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerServiceSelect();
+          }
+        });
+
+        attachTilt(card);
+        servicesGrid.appendChild(card);
+      });
+    }
+
+    function selectZone(zoneId, focusCanvas) {
+      state.selectedZoneId = zoneId;
+      const z = ZONES.find(item => item.id === zoneId);
+      if (z && state.layer !== 'all' && !z.layers.includes(state.layer)) {
+        state.layer = 'all';
+      }
+      // Gently turn car toward the selected zone so it's easy to see
+      if (z && focusCanvas) {
+        const desiredYaw = -Math.atan2(z.local[0], z.local[2]) + 0.35;
+        state.yaw = desiredYaw;
+      }
+      updateAllUI();
+    }
+
+    // 3D pointer tilt for cards
+    function attachTilt(el) {
+      const sheen = el.querySelector('.tilt-sheen');
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const rect = el.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 10;
+        const ry = (px - 0.5) * 12;
+        el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+        if (sheen) {
+          sheen.style.background = `radial-gradient(circle at ${(px * 100).toFixed(0)}% ${(py * 100).toFixed(0)}%, rgba(255,255,255,0.14), transparent 58%)`;
+        }
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+        if (sheen) sheen.style.background = '';
+      });
+    }
+
+    // Attach tilt to static contact card too
+    document.querySelectorAll('.tilt-card').forEach(attachTilt);
+
+    // Language switch listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.getAttribute('data-lang');
+        if (I18N[nextLang]) {
+          state.lang = nextLang;
+          updateAllUI();
+        }
+      });
+    });
+
+    // Mode & Spin controls
+    document.getElementById('modeOrbitBtn').addEventListener('click', () => {
+      state.mode = 'orbit';
+      updateAllUI();
+    });
+
+    document.getElementById('modeInspectBtn').addEventListener('click', () => {
+      state.mode = 'inspect';
+      updateAllUI();
+    });
+
+    document.getElementById('spinToggleBtn').addEventListener('click', () => {
+      state.autoSpin = !state.autoSpin;
+      updateAllUI();
+    });
+
+    document.getElementById('resetViewBtn').addEventListener('click', () => {
+      state.yaw = 0.62;
+      state.pitch = 0.34;
+      state.autoSpin = false;
+      updateAllUI();
+    });
+
+    // Callback form behavior
+    const cbForm = document.getElementById('callbackForm');
+    const cbIssue = document.getElementById('cbIssue');
+    const cbNotes = document.getElementById('cbNotes');
+
+    cbIssue.addEventListener('change', () => {
+      state.selectedZoneId = cbIssue.value;
+      state.userEditedNotes = false;
+      updateAllUI();
+    });
+
+    cbNotes.addEventListener('input', () => {
+      state.userEditedNotes = true;
+    });
+
+    cbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = I18N[state.lang] || I18N.en;
+      const nameVal = document.getElementById('cbName').value.trim();
+      const phoneVal = document.getElementById('cbPhone').value.trim();
+      const statusEl = document.getElementById('cbStatus');
+
+      if (!phoneVal) {
+        statusEl.className = 'cb-status error';
+        statusEl.textContent = t.cbErrorPhone;
+        document.getElementById('cbPhone').focus();
+        return;
+      }
+
+      state.callbackSubmitted = true;
+      statusEl.className = 'cb-status success';
+      statusEl.textContent = t.cbConfirmed(
+        nameVal,
+        phoneVal,
+        t.zones[cbIssue.value].service
+      );
+    });
+
+    // =========================================================================
+    // 3D SHADED SEDAN + TWO-POST HYDRAULIC LIFT BAY (CANVAS)
+    // =========================================================================
+    const canvas = document.getElementById('bayCanvas');
+    const ctx = canvas.getContext('2d');
+    let viewW = 800;
+    let viewH = 440;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Store rendered pin hit-boxes for accurate clicking
+    let renderedPins = [];
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      viewW = Math.max(300, rect.width);
+      viewH = Math.max(320, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(viewW * dpr);
+      canvas.height = Math.round(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const ro = new ResizeObserver(resizeCanvas);
+    ro.observe(canvas);
+    resizeCanvas();
+
+    // Pointer drag to orbit 360° or click inspection pins
+    let dragging = false;
+    let dragMoved = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function getCanvasPos(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function hitTestPin(px, py) {
+      for (let i = renderedPins.length - 1; i >= 0; i--) {
+        const pin = renderedPins[i];
+        const dx = px - pin.x;
+        const dy = py - pin.y;
+        if (dx * dx + dy * dy <= pin.hitRadius * pin.hitRadius) {
+          return pin.zoneId;
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      dragging = true;
+      dragMoved = false;
+      state.autoSpin = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const pos = getCanvasPos(e.clientX, e.clientY);
+      if (dragging) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+        state.yaw += dx * 0.011;
+        state.pitch = clamp(state.pitch + dy * 0.007, 0.12, 0.72);
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.style.cursor = 'grabbing';
+      } else {
+        const hitId = hitTestPin(pos.x, pos.y);
+        state.hoveredZoneId = hitId;
+        canvas.style.cursor = hitId ? 'pointer' : (state.mode === 'inspect' ? 'crosshair' : 'grab');
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+      const pos = getCanvasPos(e.clientX, e.clientY);
+      const hitId = hitTestPin(pos.x, pos.y);
+      canvas.style.cursor = hitId ? 'pointer' : 'grab';
+
+      if (!dragMoved && hitId) {
+        selectZone(hitId, false);
+      }
+    });
+
+    canvas.addEventListener('pointercancel', () => {
+      dragging = false;
+      canvas.style.cursor = 'grab';
+    });
+
+    // 3D math helpers
+    function rotatePoint(p, yaw, pitch) {
+      const cy = Math.cos(yaw);
+      const sy = Math.sin(yaw);
+      const x1 = p[0] * cy - p[2] * sy;
+      const z1 = p[0] * sy + p[2] * cy;
+
+      const cp = Math.cos(pitch);
+      const sp = Math.sin(pitch);
+      const y2 = p[1] * cp - z1 * sp;
+      const z2 = p[1] * sp + z1 * cp;
+
+      return [x1, y2, z2];
+    }
+
+    function project(p3, scale) {
+      const fov = 760;
+      const zCam = p3[2] + 520;
+      const factor = fov / Math.max(180, zCam);
+      const cx = viewW * 0.5;
+      const cy = viewH * 0.54;
+      return {
+        x: cx + p3[0] * scale * factor,
+        y: cy - p3[1] * scale * factor,
+        depth: p3[2],
+        factor
+      };
+    }
+
+    function shadeHex(hex, factor) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = clamp(Math.round(((num >> 16) & 255) * factor), 0, 255);
+      const g = clamp(Math.round(((num >> 8) & 255) * factor), 0, 255);
+      const b = clamp(Math.round((num & 255) * factor), 0, 255);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    // Light direction (top-front-left key light)
+    const LIGHT_DIR = normalize([-0.45, 0.72, 0.52]);
+
+    function normalize(v) {
+      const len = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0] / len, v[1] / len, v[2] / len];
+    }
+
+    function computeFaceShade(pts3, baseHex, ambient = 0.42) {
+      const ax = pts3[1][0] - pts3[0][0];
+      const ay = pts3[1][1] - pts3[0][1];
+      const az = pts3[1][2] - pts3[0][2];
+
+      const bx = pts3[2][0] - pts3[0][0];
+      const by = pts3[2][1] - pts3[0][1];
+      const bz = pts3[2][2] - pts3[0][2];
+
+      let nx = ay * bz - az * by;
+      let ny = az * bx - ax * bz;
+      let nz = ax * by - ay * bx;
+      const nLen = Math.hypot(nx, ny, nz) || 1;
+      nx /= nLen; ny /= nLen; nz /= nLen;
+
+      const ndotl = Math.max(0, nx * LIGHT_DIR[0] + ny * LIGHT_DIR[1] + nz * LIGHT_DIR[2]);
+      return shadeHex(baseHex, ambient + ndotl * 0.78);
+    }
+
+    function pushPoly(list, ptsLocal, colorHex, strokeHex = null, alpha = 1, kind = 'poly') {
+      const rot = ptsLocal.map(p => rotatePoint(p, state.yaw, state.pitch));
+      const avgDepth = rot.reduce((acc, p) => acc + p[2], 0) / rot.length;
+      const fill = kind === 'flat' ? colorHex : computeFaceShade(rot, colorHex);
+      list.push({
+        depth: avgDepth,
+        draw: (scale) => {
+          const proj = rot.map(p => project(p, scale));
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          proj.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          if (strokeHex) {
+            ctx.strokeStyle = strokeHex;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      });
+    }
+
+    function pushBox(list, cx, cy, cz, w, h, d, colorHex, strokeHex = null) {
+      const hx = w * 0.5;
+      const hy = h * 0.5;
+      const hz = d * 0.5;
+
+      const v = [
+        [cx - hx, cy - hy, cz - hz], // 0: bottom-left-back
+        [cx + hx, cy - hy, cz - hz], // 1: bottom-right-back
+        [cx + hx, cy + hy, cz - hz], // 2: top-right-back
+        [cx - hx, cy + hy, cz - hz], // 3: top-left-back
+        [cx - hx, cy - hy, cz + hz], // 4: bottom-left-front
+        [cx + hx, cy - hy, cz + hz], // 5: bottom-right-front
+        [cx + hx, cy + hy, cz + hz], // 6: top-right-front
+        [cx - hx, cy + hy, cz + hz]  // 7: top-left-front
+      ];
+
+      const faces = [
+        [v[4], v[5], v[6], v[7]], // front (+z)
+        [v[1], v[0], v[3], v[2]], // back (-z)
+        [v[5], v[1], v[2], v[6]], // right (+x)
+        [v[0], v[4], v[7], v[3]], // left (-x)
+        [v[3], v[2], v[6], v[7]], // top (+y)
+        [v[0], v[1], v[5], v[4]]  // bottom (-y)
+      ];
+
+      faces.forEach(f => pushPoly(list, f, colorHex, strokeHex));
+    }
+
+    function pushWheel(list, cx, cy, cz, radius, width, isFront) {
+      const segs = 18;
+      const hw = width * 0.5;
+      const tireHex = '#1e293b';
+      const rimHex = '#cbd5e1';
+
+      for (let i = 0; i < segs; i++) {
+        const a0 = (i / segs) * Math.PI * 2;
+        const a1 = ((i + 1) / segs) * Math.PI * 2;
+
+        const y0 = cy + Math.cos(a0) * radius;
+        const z0 = cz + Math.sin(a0) * radius;
+        const y1 = cy + Math.cos(a1) * radius;
+        const z1 = cz + Math.sin(a1) * radius;
+
+        // Tire tread quad
+        pushPoly(list, [
+          [cx - hw, y0, z0],
+          [cx + hw, y0, z0],
+          [cx + hw, y1, z1],
+          [cx - hw, y1, z1]
+        ], tireHex, '#0f172a');
+
+        // Outer sidewall
+        const sideX = cx + (cx >= 0 ? hw : -hw);
+        pushPoly(list, [
+          [sideX, cy, cz],
+          [sideX, y0, z0],
+          [sideX, y1, z1]
+        ], '#273549');
+      }
+
+      // Alloy rim disc
+      const rimX = cx + (cx >= 0 ? hw + 0.4 : -hw - 0.4);
+      const rimR = radius * 0.56;
+      const rimPts = [];
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        rimPts.push([rimX, cy + Math.cos(a) * rimR, cz + Math.sin(a) * rimR]);
+      }
+      pushPoly(list, rimPts, rimHex, '#64748b', 1, 'flat');
+
+      // Brake disc / caliper accent behind front wheels
+      if (isFront) {
+        const calX = cx + (cx >= 0 ? hw * 0.35 : -hw * 0.35);
+        pushBox(list, calX, cy + radius * 0.15, cz + radius * 0.2, width * 0.45, radius * 0.32, radius * 0.32, '#f59e0b');
+      }
+    }
+
+    function drawBayFloor(scale) {
+      const floorY = -66;
+      const gridSpan = 210;
+      const step = 35;
+
+      // Ground shadow under lift & car
+      const shadowCenter = project([0, floorY + 0.5, 0], scale);
+      const grad = ctx.createRadialGradient(
+        shadowCenter.x, shadowCenter.y, 12,
+        shadowCenter.x, shadowCenter.y, Math.min(viewW, viewH) * 0.42
+      );
+      grad.addColorStop(0, 'rgba(2, 6, 23, 0.78)');
+      grad.addColorStop(0.65, 'rgba(2, 6, 23, 0.36)');
+      grad.addColorStop(1, 'rgba(2, 6, 23, 0)');
+
+      ctx.save();
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(shadowCenter.x, shadowCenter.y, Math.min(viewW, viewH) * 0.42, Math.min(viewW, viewH) * 0.22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle garage floor grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';      ctx.lineWidth = 1;
+      for (let g = -gridSpan; g <= gridSpan; g += step) {
+        const pA = project(rotatePoint([g, floorY, -gridSpan], state.yaw, state.pitch), scale);
+        const pB = project(rotatePoint([g, floorY, gridSpan], state.yaw, state.pitch), scale);
+        ctx.beginPath();
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.stroke();
+
+        const pC = project(rotatePoint([-gridSpan, floorY, g], state.yaw, state.pitch), scale);
+        const pD = project(rotatePoint([gridSpan, floorY, g], state.yaw, state.pitch), scale);
+        ctx.beginPath();
+        ctx.moveTo(pC.x, pC.y);
+        ctx.lineTo(pD.x, pD.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawCalloutBadges(scale, visibleZones) {
+      renderedPins = [];
+      const t = I18N[state.lang] || I18N.en;
+      const showLabels = state.mode === 'inspect';
+
+      // Project all visible zone pins first
+      const projectedPins = visibleZones.map(z => {
+        const rot = rotatePoint(z.local, state.yaw, state.pitch);
+        const proj = project(rot, scale);
+        const isSelected = z.id === state.selectedZoneId;
+        const isHovered = z.id === state.hoveredZoneId;
+        const zt = t.zones[z.id];
+        return {
+          zone: z,
+          zt,
+          x: proj.x,
+          y: proj.y,
+          depth: proj.depth,
+          isSelected,
+          isHovered,
+          label: zt.shortLabel
+        };
+      });
+
+      // Sort back-to-front so front pins sit cleanly on top
+      projectedPins.sort((a, b) => a.depth - b.depth);
+
+      // Keep track of placed label boxes to prevent overlapping text
+      const placedBoxes = [];
+
+      projectedPins.forEach(pin => {
+        const radius = pin.isSelected ? 10 : (pin.isHovered ? 9 : 7.5);
+        renderedPins.push({
+          zoneId: pin.zone.id,
+          x: pin.x,
+          y: pin.y,
+          hitRadius: 20
+        });
+
+        // Outer pulse ring on selected pin
+        if (pin.isSelected) {
+          const pulse = 14 + Math.sin(performance.now() * 0.005) * 3;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(pin.x, pin.y, pulse, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Pin circle
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pin.x, pin.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = pin.isSelected ? '#f59e0b' : (pin.isHovered ? '#fbbf24' : '#ea580c');
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#0b0f17';
+        ctx.stroke();
+
+        // Inner dot
+        ctx.beginPath();
+        ctx.arc(pin.x, pin.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#0b0f17';
+        ctx.fill();
+        ctx.restore();
+
+        // Draw label pill if in Inspect mode OR if pin is selected/hovered
+        if (showLabels || pin.isSelected || pin.isHovered) {
+          ctx.save();
+          ctx.font = '600 11.5px "Plus Jakarta Sans", sans-serif';
+          const textW = ctx.measureText(pin.label).width;
+          const boxW = textW + 16;
+          const boxH = 24;
+
+          // Candidate positions around the pin (prefer right, then left, then above, then below)
+          const candidates = [
+            { x: pin.x + 14, y: pin.y - boxH * 0.5 },
+            { x: pin.x - boxW - 14, y: pin.y - boxH * 0.5 },
+            { x: pin.x - boxW * 0.5, y: pin.y - boxH - 14 },
+            { x: pin.x - boxW * 0.5, y: pin.y + 14 }
+          ];
+
+          let chosen = candidates[0];
+          for (const cand of candidates) {
+            const clampedX = clamp(cand.x, 8, viewW - boxW - 8);
+            const clampedY = clamp(cand.y, 8, viewH - boxH - 8);
+            const rect = { x: clampedX, y: clampedY, w: boxW, h: boxH };
+            const overlaps = placedBoxes.some(b =>
+              rect.x < b.x + b.w + 4 &&
+              rect.x + rect.w + 4 > b.x &&
+              rect.y < b.y + b.h + 4 &&
+              rect.y + rect.h + 4 > b.y
+            );
+            if (!overlaps) {
+              chosen = rect;
+              break;
+            }
+            chosen = { x: clampedX, y: clampedY, w: boxW, h: boxH };
+          }
+
+          placedBoxes.push(chosen);
+
+          // Leader line
+          ctx.strokeStyle = pin.isSelected ? 'rgba(245, 158, 11, 0.8)' : 'rgba(248, 250, 252, 0.42)';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(pin.x, pin.y);
+          ctx.lineTo(chosen.x + chosen.w * 0.5, chosen.y + chosen.h * 0.5);
+          ctx.stroke();
+
+          // Pill background
+          ctx.beginPath();
+          ctx.roundRect(chosen.x, chosen.y, chosen.w, chosen.h, 999);
+          ctx.fillStyle = pin.isSelected ? 'rgba(245, 158, 11, 0.96)' : 'rgba(15, 23, 42, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = pin.isSelected ? '#fef3c7' : 'rgba(148, 163, 184, 0.35)';
+          ctx.stroke();
+
+          // Pill text
+          ctx.fillStyle = pin.isSelected ? '#0b0f17' : '#f8fafc';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pin.label, chosen.x + 8, chosen.y + chosen.h * 0.5 + 0.5);
+          ctx.restore();
+        }
+      });
+    }
+
+    function renderFrame(now) {
+      if (state.autoSpin && !dragging) {
+        state.yaw += 0.0065;
+      }
+
+      ctx.clearRect(0, 0, viewW, viewH);
+
+      // Subtle atmospheric backdrop glow inside canvas
+      const bgGrad = ctx.createRadialGradient(
+        viewW * 0.5, viewH * 0.42, 20,
+        viewW * 0.5, viewH * 0.48, Math.max(viewW, viewH) * 0.62
+      );
+      bgGrad.addColorStop(0, 'rgba(245, 158, 11, 0.09)');
+      bgGrad.addColorStop(0.5, 'rgba(30, 41, 59, 0.24)');
+      bgGrad.addColorStop(1, 'rgba(11, 15, 23, 0)');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, viewW, viewH);
+
+      const scale = clamp(Math.min(viewW / 680, viewH / 380), 0.72, 1.35);
+
+      drawBayFloor(scale);
+
+      const polys = [];
+      const liftY = 10; // Sedan raised on two-post lift
+
+      // Two-post hydraulic lift columns & base plates
+      const postX = 64;
+      const postZ = 4;
+      [-postX, postX].forEach(px => {
+        // Floor footplate
+        pushBox(polys, px, -62, postZ, 22, 6, 26, '#334155', '#0f172a');
+        // Tall upright column
+        pushBox(polys, px, 16, postZ, 13, 152, 15, '#475569', '#0f172a');
+        // Carriage slider at car height
+        pushBox(polys, px, liftY - 6, postZ, 16, 22, 18, '#ea580c', '#7c2d12');
+      });
+
+      // Lift swing arms supporting underbody frame rails
+      const armY = liftY - 11;
+      [-1, 1].forEach(side => {
+        const baseX = side * postX;
+        // Front arm
+        pushBox(polys, baseX * 0.68, armY, 44, 7, 5, 48, '#f59e0b', '#78350f');
+        // Rear arm
+        pushBox(polys, baseX * 0.68, armY, -42, 7, 5, 46, '#f59e0b', '#78350f');
+        // Lifting pads
+        pushBox(polys, side * 34, armY + 4, 48, 9, 4, 9, '#1e293b');
+        pushBox(polys, side * 34, armY + 4, -46, 9, 4, 9, '#1e293b');
+      });
+
+      // Underbody chassis & exhaust pipe
+      pushBox(polys, 0, liftY - 5, 0, 56, 8, 132, '#1e293b', '#0f172a');
+      pushBox(polys, -14, liftY - 10, -8, 6, 4, 112, '#64748b');
+
+      // Lower sedan body
+      const bodyHex = '#334155';
+      pushBox(polys, 0, liftY + 8, 2, 72, 20, 152, bodyHex, '#0f172a');
+
+      // Front hood & bumper
+      pushBox(polys, 0, liftY + 12, 48, 70, 14, 54, '#3b4b61', '#0f172a');
+      pushBox(polys, 0, liftY + 4, 78, 72, 12, 10, '#1e293b', '#0f172a');
+
+      // Front grille & twin headlights
+      pushBox(polys, 0, liftY + 8, 79, 34, 9, 3, '#0f172a');
+      const lightGlow = state.layer === 'electrical' || state.selectedZoneId === 'electrical' ? '#fef08a' : '#e2e8f0';
+      pushBox(polys, -24, liftY + 10, 79, 14, 7, 3, lightGlow, '#475569');
+      pushBox(polys, 24, liftY + 10, 79, 14, 7, 3, lightGlow, '#475569');
+
+      // Rear trunk & taillights
+      pushBox(polys, 0, liftY + 12, -52, 70, 13, 44, '#334155', '#0f172a');
+      pushBox(polys, 0, liftY + 4, -75, 72, 12, 9, '#1e293b', '#0f172a');
+      pushBox(polys, -23, liftY + 11, -75, 15, 6, 3, '#ef4444', '#7f1d1d');
+      pushBox(polys, 23, liftY + 11, -75, 15, 6, 3, '#ef4444', '#7f1d1d');
+
+      // Cabin greenhouse & tinted glass
+      pushBox(polys, 0, liftY + 26, -6, 62, 17, 74, '#475569', '#0f172a');
+      pushBox(polys, 0, liftY + 26, -6, 63.5, 12, 58, '#1e3a5f', '#0f172a');
+      // Roof panel
+      pushBox(polys, 0, liftY + 35, -8, 56, 4, 54, '#3b4b61', '#0f172a');
+
+      // Four wheels + brake calipers
+      const wheelY = liftY - 4;
+      pushWheel(polys, -36, wheelY, 50, 16, 13, true);
+      pushWheel(polys, 36, wheelY, 50, 16, 13, true);
+      pushWheel(polys, -36, wheelY, -48, 16, 13, false);
+      pushWheel(polys, 36, wheelY, -48, 16, 13, false);
+
+      // Painter's algorithm depth sort
+      polys.sort((a, b) => a.depth - b.depth);
+      polys.forEach(item => item.draw(scale));
+
+      // Draw interactive inspection pins on top
+      const visibleZones = getVisibleZones();
+      drawCalloutBadges(scale, visibleZones);
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    // Initial render
+    updateAllUI();
+    requestAnimationFrame(renderFrame);
+  })();
+  </script>
+</body>
+              </html>
+                
+        
+
+        <!-- Active Zone Inspection Info Strip Right Be
