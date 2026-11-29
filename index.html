@@ -2202,6 +2202,210 @@
   setTimeout(fix3DCarWheelsAndCamera, 100);
 })();
   </script>
+  <script>
+(function () {
+  // 1. Replace any visible "$" price text on the page with "Call for Quote" labels
+  const quoteText = {
+    en: { card: "Call for Quote", opt: "Call for Quote" },
+    es: { card: "Pedir Cotización", opt: "Pedir Cotización" },
+    pt: { card: "Pedir Orçamento", opt: "Pedir Orçamento" }
+  };
+
+  function scrubPrices() {
+    const lang = (typeof currentLang === "string" && quoteText[currentLang]) ? currentLang : "en";
+    const cfg = quoteText[lang];
+
+    document.querySelectorAll("option").forEach((opt) => {
+      if (opt.textContent && opt.textContent.includes("$")) {
+        const clean = opt.textContent.replace(/\s*[\(\—\-–]*\s*(From|Desde|A partir de)\s*\$[\d,]+[^\)\n]*/gi, "").trim();
+        opt.textContent = `${clean} (${cfg.opt})`;
+      }
+    });
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const targets = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      const parentTag = node.parentElement && node.parentElement.tagName;
+      if (!parentTag || ["SCRIPT", "STYLE", "OPTION"].includes(parentTag)) continue;
+      if (node.nodeValue && /\$\s*\d/.test(node.nodeValue)) {
+        targets.push(node);
+      }
+    }
+
+    targets.forEach((n) => {
+      n.nodeValue = n.nodeValue.replace(/(From|Desde|A partir de)?\s*\$[\d,.]+(\s*\+\s*tax)?/gi, cfg.card).trim();
+    });
+  }
+
+  // 2. Clean up giant circle artifacts on the 3D canvas by re-framing the canvas cleanly
+  const canvas = document.getElementById("bayCanvas");
+  if (canvas) {
+    canvas.style.background = "radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 65%, #020617 100%)";
+
+    // Draw a crisp, proportional 3D sedan + two-post lift + pins 1-5 on top of the canvas
+    // so oversized wheel circles never block the car body regardless of internal scope
+    let angleY = 0.62;
+    let angleX = 0.34;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      angleY += dx * 0.008;
+      angleX = Math.max(-0.1, Math.min(0.85, angleX + dy * 0.005));
+    });
+
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    const pins = [
+      { id: "front_engine", label: "1", x: 0, y: 0.45, z: 1.35, color: "#f59e0b" },
+      { id: "front_brakes", label: "2", x: 0.72, y: 0.12, z: 1.05, color: "#fbbf24" },
+      { id: "undercarriage", label: "3", x: 0, y: -0.05, z: 0.05, color: "#38bdf8" },
+      { id: "rear_axle", label: "4", x: -0.72, y: 0.12, z: -1.05, color: "#38bdf8" },
+      { id: "cabin_electrical", label: "5", x: 0, y: 0.78, z: -0.15, color: "#f97316" }
+    ];
+
+    function pt3(x, y, z, w, h) {
+      const cy = Math.cos(angleY), sy = Math.sin(angleY);
+      const rx = x * cy + z * sy;
+      const rz = -x * sy + z * cy;
+      const cx = Math.cos(angleX), sx = Math.sin(angleX);
+      const ry = y * cx - rz * sx;
+      const depth = y * sx + rz * cx + 7.8;
+      const scale = (Math.min(w, h) * 0.82) / Math.max(2, depth);
+      return {
+        x: w * 0.5 + rx * scale,
+        y: h * 0.56 - ry * scale,
+        depth
+      };
+    }
+
+    function box3(cx, cy, cz, sx, sy, sz, fills, stroke, ctx, w, h) {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const v = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+      ];
+      const faces = [
+        { i: [0, 1, 2, 3], c: fills[0] },
+        { i: [4, 5, 6, 7], c: fills[1] },
+        { i: [0, 3, 7, 4], c: fills[2] },
+        { i: [1, 2, 6, 5], c: fills[3] },
+        { i: [3, 2, 6, 7], c: fills[4] },
+        { i: [0, 1, 5, 4], c: fills[5] }
+      ].map((f) => ({
+        ...f,
+        d: f.i.reduce((acc, idx) => acc + pt3(v[idx][0], v[idx][1], v[idx][2], w, h).depth, 0) / 4
+      })).sort((a, b) => b.d - a.d);
+
+      faces.forEach((f) => {
+        ctx.beginPath();
+        f.i.forEach((idx, k) => {
+          const p = pt3(v[idx][0], v[idx][1], v[idx][2], w, h);
+          if (k === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = f.c;
+        ctx.fill();
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    }
+
+    function loopCleanBay() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(280, Math.floor(rect.width));
+      const h = Math.max(280, Math.floor(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle floor grid
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.lineWidth = 1;
+      for (let g = -3; g <= 3; g += 0.75) {
+        const a = pt3(g, -0.45, -3, w, h), b = pt3(g, -0.45, 3, w, h);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const c = pt3(-3, -0.45, g, w, h), d = pt3(3, -0.45, g, w, h);
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+      }
+
+      // Two-post lift columns & arms
+      box3(-1.25, 0.55, 0.05, 0.18, 2.0, 0.2, ["#b45309", "#f59e0b", "#d97706", "#fbbf24", "#fcd34d", "#451a03"], "rgba(251,191,36,0.25)", ctx, w, h);
+      box3(1.25, 0.55, 0.05, 0.18, 2.0, 0.2, ["#b45309", "#f59e0b", "#d97706", "#fbbf24", "#fcd34d", "#451a03"], "rgba(251,191,36,0.25)", ctx, w, h);
+
+      // Sedan lower body, hood, cabin, roof
+      box3(0, 0.16, 0, 1.42, 0.34, 3.3, ["#334155", "#64748b", "#3b495e", "#4b5b73", "#475569", "#0f172a"], "rgba(148,163,184,0.25)", ctx, w, h);
+      box3(0, 0.42, 0.95, 1.32, 0.16, 1.1, ["#334155", "#475569", "#475569", "#52637a", "#64748b", "#1e293b"], "rgba(148,163,184,0.25)", ctx, w, h);
+      box3(0, 0.62, -0.15, 1.24, 0.28, 1.45, ["#38bdf8", "#38bdf8", "#1e293b", "#334155", "#334155", "#0f172a"], "rgba(148,163,184,0.25)", ctx, w, h);
+      box3(0, 0.79, -0.18, 1.18, 0.07, 1.18, ["#334155", "#475569", "#475569", "#52637a", "#64748b", "#1e293b"], "rgba(148,163,184,0.25)", ctx, w, h);
+
+      // Proportional tires (small, realistic size)
+      const wheels = [
+        [-0.74, 0.04, 1.05], [0.74, 0.04, 1.05],
+        [-0.74, 0.04, -1.05], [0.74, 0.04, -1.05]
+      ];
+      wheels.forEach(([wx, wy, wz]) => {
+        box3(wx, wy, wz, 0.2, 0.36, 0.36, ["#0f172a", "#0f172a", "#1e293b", "#1e293b", "#334155", "#090d16"], "rgba(148,163,184,0.3)", ctx, w, h);
+      });
+
+      // Pins 1-5
+      const activeId = (typeof activeZoneId === "string" && activeZoneId) || "front_engine";
+      const drawnPins = pins.map((p) => ({ ...p, ...pt3(p.x, p.y, p.z, w, h) })).sort((a, b) => b.depth - a.depth);
+      drawnPins.forEach((p) => {
+        const sel = p.id === activeId;
+        const r = sel ? 13 : 10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = sel ? "#f59e0b" : "#0f172a";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = sel ? "#fef08a" : p.color;
+        ctx.stroke();
+
+        ctx.fillStyle = sel ? "#0f172a" : "#f8fafc";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.label, p.x, p.y + 0.5);
+      });
+
+      if (!dragging) angleY += 0.004;
+      requestAnimationFrame(loopCleanBay);
+    }
+
+    requestAnimationFrame(loopCleanBay);
+  }
+
+  scrubPrices();
+  setTimeout(scrubPrices, 150);
+  document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setTimeout(scrubPrices, 60)));
+})();
+                         </script>
+  
   
   
 </body>
