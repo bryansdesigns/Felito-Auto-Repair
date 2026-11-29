@@ -2003,6 +2003,112 @@
     applyTranslations();
     renderBay3D();
   </script>
+  <script>
+(function () {
+  function fixCallbackDropdownAndButton() {
+    const lang = (typeof currentLang === "string" && currentLang) || "en";
+    const serviceLists = {
+      en: [
+        "Check Engine & Diagnostics (From $65)",
+        "Brake Pads, Rotors & Hydraulics (From $189)",
+        "Oil Change & Multi-Point Check (From $59)",
+        "Suspension, Struts & Control Arms (From $145)",
+        "A/C, Battery & Electrical Repair (From $85)",
+        "Exhaust, Shocks & Tire Care (From $75)"
+      ],
+      es: [
+        "Check Engine y Diagnóstico (Desde $65)",
+        "Frenos, Balatas, Discos y Líquido (Desde $189)",
+        "Cambio de Aceite e Inspección (Desde $59)",
+        "Suspensión, Struts y Horquillas (Desde $145)",
+        "A/C, Batería y Reparación Eléctrica (Desde $85)",
+        "Escape, Amortiguadores y Llantas (Desde $75)"
+      ],
+      pt: [
+        "Diagnóstico e Luz do Motor (A partir de $65)",
+        "Pastilhas, Discos e Freios (A partir de $189)",
+        "Troca de Óleo e Revisão Visual (A partir de $59)",
+        "Suspensão, Amortecedores e Bandejas (A partir de $145)",
+        "A/C, Bateria e Parte Elétrica (A partir de $85)",
+        "Escapamento, Amortecedores e Pneus (A partir de $75)"
+      ]
+    };
+
+    const items = serviceLists[lang] || serviceLists.en;
+    const selects = document.querySelectorAll("#callbackSection select, #callbackForm select, select");
+
+    selects.forEach((sel) => {
+      if (sel.options.length <= 1) {
+        const prev = sel.value;
+        sel.innerHTML = "";
+        items.forEach((label) => {
+          const opt = document.createElement("option");
+          opt.value = label;
+          opt.textContent = label;
+          sel.appendChild(opt);
+        });
+        if (prev) sel.value = prev;
+      }
+    });
+
+    // Ensure submit button in callback section looks like a clear amber CTA button
+    const cbArea = document.getElementById("callbackSection") || document.getElementById("callbackForm")?.parentElement;
+    if (cbArea) {
+      const btn = cbArea.querySelector('button[type="submit"], button');
+      if (btn && btn.textContent.toLowerCase().includes("callback")) {
+        btn.className =
+          "mt-4 w-full py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-lg shadow-amber-500/20";
+      }
+    }
+  }
+
+  // Prevent accidental pin selection while dragging to orbit the 3D view
+  const bay = document.getElementById("bayCanvas");
+  if (bay) {
+    let startX = 0;
+    let startY = 0;
+    let moved = false;
+
+    bay.addEventListener(
+      "pointerdown",
+      (e) => {
+        startX = e.clientX;
+        startY = e.clientY;
+        moved = false;
+      },
+      true
+    );
+
+    bay.addEventListener(
+      "pointermove",
+      (e) => {
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+          moved = true;
+        }
+      },
+      true
+    );
+
+    bay.addEventListener(
+      "click",
+      (e) => {
+        if (moved) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      },
+      true
+    );
+  }
+
+  fixCallbackDropdownAndButton();
+  window.addEventListener("DOMContentLoaded", fixCallbackDropdownAndButton);
+  document.querySelectorAll(".lang-btn").forEach((b) =>
+    b.addEventListener("click", () => setTimeout(fixCallbackDropdownAndButton, 30))
+  );
+})();
+  </script>
+  
 </body>
 </html>
 
