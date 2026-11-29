@@ -1,1 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felito &amp; Brothers Auto Repair | Newark, NJ — Est. 1996</title>
+  <meta name="description" content="Felito & Brothers Auto Repair at 242 Park Ave, Newark, NJ 07107. Serving Newark since 1996. Engine diagnostics, brakes, oil maintenance, suspension, electrical, and heating & A/C. Call (973) 497-7300." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090B',
+              900: '#111114',
+              850: '#16161B',
+              800: '#1D1D24',
+            },
+            titanium: {
+              100: '#F4F4F6',
+              200: '#E4E4E9',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+            },
+            crimson: {
+              400: '#F43F5E',
+              500: '#E11D48',
+              600: '#BE123C',
+              700: '#9F1239',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
 
+    .metallic-surface {
+      background: linear-gradient(160deg, rgba(24, 24, 30, 0.92) 0%, rgba(14, 14, 18, 0.96) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.14);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.85);
+    }
+
+    .service-card {
+      background: linear-gradient(165deg, rgba(25, 25, 32, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(225, 29, 72, 0.55);
+      box-shadow: 0 18px 36px -18px rgba(225, 29, 72, 0.35);
+    }
+
+    .service-card-selected {
+      border-color: #E11D48;
+      background: linear-gradient(165deg, rgba(42, 16, 24, 0.92) 0%, rgba(16, 15, 20, 0.98) 100%);
+      box-shadow: 0 16px 36px -16px rgba(225, 29, 72, 0.45);
+    }
+
+    .chrome-heading {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 58%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-500 selection:text-white overflow-x-hidden relative">
+
+  <!-- Gentle Ambient Metallic Light & Particle Drift Canvas -->
+  <canvas
+    id="ambientCanvas"
+    aria-hidden="true"
+    class="fixed inset-0 w-full h-full pointer-events-none z-0"
+  ></canvas>
+
+  <!-- Main Page Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- 1. FULL-WIDTH HEADER -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-titanium-300/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Shop Nameplate -->
+        <a href="#top" class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-crimson-500/45 flex items-center justify-center shrink-0 shadow-md">
+            <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="3" width="30" height="30" rx="8" stroke="#E11D48" stroke-width="1.8" fill="#111114"/>
+              <path d="M12 24V12H23M12 18H20" stroke="#F4F4F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="23" r="2.2" fill="#E11D48"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base md:text-lg tracking-tight text-white">
+                Felito &amp; Brothers Auto Repair
+              </span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-crimson-500/15 text-crimson-400 border border-crimson-500/35 shrink-0" data-i18n="estBadge">
+                Est. 1996
+              </span>
+            </div>
+            <p class="text-xs text-titanium-400 truncate">
+              242 Park Ave, Newark, NJ 07107
+            </p>
+          </div>
+        </a>
+
+        <!-- Navigation, Language Toggle & Direct Phone CTA -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <nav class="hidden lg:flex items-center gap-5 mr-2 text-sm font-medium text-titanium-400">
+            <a href="#diagnostic-chart" class="hover:text-white transition" data-i18n="navDiag">Diagnostic Chart</a>
+            <a href="#services" class="hover:text-white transition" data-i18n="navServices">Services</a>
+            <a href="#location-callback" class="hover:text-white transition" data-i18n="navLocation">Location &amp; Callback</a>
+          </nav>
+
+          <!-- EN / ES / PT Switcher -->
+          <div class="inline-flex rounded-xl bg-obsidian-900 p-1 border border-titanium-300/15" role="group" aria-label="Language Switcher">
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-crimson-500 text-white">EN</button>
+            <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-titanium-400 hover:text-white">ES</button>
+            <button type="button" data-lang="pt" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-titanium-400 hover:text-white">PT</button>
+          </div>
+
+          <a
+            href="tel:+19734977300"
+            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-crimson-500 hover:bg-crimson-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>(973) 497-7300</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="top" class="pt-10 pb-12 sm:pt-14 sm:pb-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="metallic-surface rounded-3xl p-6 sm:p-10 lg:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+              <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-titanium-300/15 text-xs font-medium text-titanium-300">
+                  <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
+                  <span data-i18n="heroBadge">Est. 1996 • 242 Park Ave, Newark, NJ 07107</span>
+                </div>
+
+                <div>
+                  <p class="text-sm sm:text-base font-bold uppercase tracking-wider text-crimson-400 mb-1.5">
+                    Felito &amp; Brothers Auto Repair
+                  </p>
+                  <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] chrome-heading" data-i18n="heroTitle">
+                    Honest Auto Repair &amp; Diagnostics in Newark
+                  </h1>
+                </div>
+
+                <p class="text-titanium-300/90 text-base sm:text-lg leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+                  Serving Newark drivers since 1996 with reliable diagnostics, straightforward mechanical repairs, and easy Call or Text scheduling—with clear Call for Quote service options.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="tel:+19734977300"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-crimson-500 hover:bg-crimson-600 text-white font-semibold text-sm shadow-md transition"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span data-i18n="heroCallBtn">Call Now (973) 497-7300</span>
+                  </a>
+
+                  <a
+                    href="#location-callback"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-850 text-white font-semibold text-sm border border-titanium-300/20 hover:border-crimson-500/50 transition"
+                    data-i18n="heroCallbackBtn"
+                  >
+                    Request Callback
+                  </a>
+
+                  <a
+                    href="#diagnostic-chart"
+                    class="inline-flex items-center justify-center px-4 py-3.5 rounded-xl text-titanium-300 hover:text-white font-medium text-sm transition"
+                    data-i18n="heroDiagBtn"
+                  >
+                    Check a Symptom →
+                  </a>
+                </div>
+              </div>
+
+              <!-- Shop Quick Reference Card -->
+              <div class="lg:col-span-5">
+                <div class="rounded-2xl bg-obsidian-950/90 border border-titanium-300/15 p-5 sm:p-6 space-y-4">
+                  <div class="flex items-center justify-between border-b border-titanium-300/10 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-crimson-400" data-i18n="shopCardTag">
+                      Shop Information
+                    </span>
+                    <span class="text-xs font-semibold text-titanium-300" data-i18n="estBadge">
+                      Est. 1996
+                    </span>
+                  </div>
+
+                  <div class="space-y-3 text-sm">
+                    <div class="flex items-start justify-between gap-3">
+                      <span class="text-titanium-400" data-i18n="lblAddress">Address</span>
+                      <span class="font-medium text-white text-right">242 Park Ave, Newark, NJ 07107</span>
+                    </div>
+                    <div class="flex items-start justify-between gap-3">
+                      <span class="text-titanium-400" data-i18n="lblPhoneLabel">Phone</span>
+                      <a href="tel:+19734977300" class="font-semibold text-white hover:text-crimson-400 transition">(973) 497-7300</a>
+                    </div>
+                    <div class="flex items-start justify-between gap-3">
+                      <span class="text-titanium-400" data-i18n="lblHours">Hours</span>
+                      <div class="text-right">
+                        <div class="font-medium text-white" data-i18n="hoursMonSat">Mon–Sat: 8:30 AM – 6:30 PM</div>
+                        <div class="text-xs text-titanium-400" data-i18n="hoursSun">Closed Sundays</div>
+                      </div>
+                    </div>
+                    <div class="flex items-start justify-between gap-3">
+                      <span class="text-titanium-400" data-i18n="lblQuotes">Estimates</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 text-xs font-semibold" data-i18n="callForQuote">
+                        Call for Quote
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE DIAGNOSTIC CHECK CHART (PLAIN-LANGUAGE, NO TIME ESTIMATES) -->
+      <section id="diagnostic-chart" class="py-10 sm:py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="metallic-surface rounded-3xl p-6 sm:p-8 lg:p-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-crimson-400" data-i18n="diagEyebrow">
+                  Plain-Language Guide
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1" data-i18n="diagHeading">
+                  Interactive Diagnostic Check Chart
+                </h2>
+              </div>
+              <p class="text-sm text-titanium-300/85 max-w-md" data-i18n="diagSubhead">
+                Tap a common symptom below to see what we inspect and recommended next steps for your vehicle.
+              </p>
+            </div>
+
+            <!-- Symptom Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6" role="tablist" aria-label="Vehicle Symptoms">
+              <button type="button" data-symptom="cel" class="symptom-btn rounded-2xl p-4 text-left border transition cursor-pointer bg-crimson-500/15 border-crimson-500 text-white">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base" data-i18n="symCel">Check Engine Light</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-crimson-500 shrink-0"></span>
+                </div>
+              </button>
+
+              <button type="button" data-symptom="brakes" class="symptom-btn rounded-2xl p-4 text-left border transition cursor-pointer bg-obsidian-950/80 border-titanium-300/15 hover:border-crimson-500/45 text-titanium-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base" data-i18n="symBrakes">Squeaking or Grinding Brakes</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-titanium-400/40 shrink-0"></span>
+                </div>
+              </button>
+
+              <button type="button" data-symptom="idle" class="symptom-btn rounded-2xl p-4 text-left border transition cursor-pointer bg-obsidian-950/80 border-titanium-300/15 hover:border-crimson-500/45 text-titanium-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base" data-i18n="symIdle">Rough Idle / Vibration</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-titanium-400/40 shrink-0"></span>
+                </div>
+              </button>
+
+              <button type="button" data-symptom="battery" class="symptom-btn rounded-2xl p-4 text-left border transition cursor-pointer bg-obsidian-950/80 border-titanium-300/15 hover:border-crimson-500/45 text-titanium-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base" data-i18n="symBattery">Battery / Won't Start</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-titanium-400/40 shrink-0"></span>
+                </div>
+              </button>
+
+              <button type="button" data-symptom="ac" class="symptom-btn rounded-2xl p-4 text-left border transition cursor-pointer bg-obsidian-950/80 border-titanium-300/15 hover:border-crimson-500/45 text-titanium-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base" data-i18n="symAc">A/C Not Cooling</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-titanium-400/40 shrink-0"></span>
+                </div>
+              </button>
+
+              <button type="button" data-symptom="steering" class="symptom-btn rounded-2xl p-4 text-left border transition cursor-pointer bg-obsidian-950/80 border-titanium-300/15 hover:border-crimson-500/45 text-titanium-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base" data-i18n="symSteering">Steering Pull / Suspension</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-titanium-400/40 shrink-0"></span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Selected Symptom Details Panel -->
+            <div class="rounded-2xl bg-obsidian-950/90 border border-titanium-300/15 p-5 sm:p-7 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-titanium-300/10 pb-3.5">
+                <h3 id="diagTitle" class="text-lg sm:text-xl font-bold text-white">
+                  Check Engine Light
+                </h3>
+                <span class="px-3 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 text-xs font-semibold" data-i18n="callForQuote">
+                  Call for Quote
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-obsidian-900/90 border border-titanium-300/10 p-4">
+                  <div class="text-xs font-bold uppercase tracking-wider text-crimson-400 mb-1.5" data-i18n="lblInspect">
+                    What We Inspect
+                  </div>
+                  <p id="diagInspect" class="text-sm text-titanium-200 leading-relaxed">
+                    We read your vehicle's onboard computer fault codes and check ignition coils, spark plugs, oxygen sensors, fuel trim, and vacuum lines to find the exact cause.
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-obsidian-900/90 border border-titanium-300/10 p-4">
+                  <div class="text-xs font-bold uppercase tracking-wider text-titanium-300 mb-1.5" data-i18n="lblNextSteps">
+                    Recommended Next Steps
+                  </div>
+                  <p id="diagNextSteps" class="text-sm text-titanium-200 leading-relaxed">
+                    Avoid ignoring a flashing check engine light. Bring the car in or request a callback so we can run a diagnostic scan and walk you through clear repair options before any work starts.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button
+                  type="button"
+                  id="diagRequestQuoteBtn"
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-crimson-500 hover:bg-crimson-600 text-white font-semibold text-sm transition cursor-pointer"
+                  data-i18n="diagCtaBtn"
+                >
+                  Request Quote for This Issue
+                </button>
+
+                <a
+                  href="tel:+19734977300"
+                  class="text-sm font-semibold text-titanium-300 hover:text-white transition"
+                  data-i18n="diagDirectCall"
+                >
+                  Or call (973) 497-7300 directly →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CLEAN SERVICE CARDS ('CALL FOR QUOTE' EVERYWHERE) -->
+      <section id="services" class="py-    <section id="services" class="py-20 bg-obsidian-900/60 border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span data-i18n="services_eyebrow" class="text-xs font-bold uppercase tracking-widest text-crimson-500">Full-Service Repair Bay</span>
+            <h2 data-i18n="services_title" class="font-display text-3xl sm:text-4xl font-bold text-white uppercase tracking-tight mt-1">
+              Core Shop Services
+            </h2>
+          </div>
+          <p data-i18n="services_note" class="text-sm text-titanium-400 max-w-md">
+            Every vehicle receives an honest inspection before wrenching begins. Select a service to request a fast quote by call or text.
+          </p>
+        </div>
+
+        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Location, Hours & Callback Form -->
+    <section id="contact" class="py-20 border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Shop Info Card -->
+          <div class="lg:col-span-5 bg-obsidian-800/80 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
+            <div>
+              <span data-i18n="shop_eyebrow" class="text-xs font-bold uppercase tracking-widest text-crimson-500">Newark Shop Info</span>
+              <h2 data-i18n="shop_title" class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight mt-1">
+                Visit or Call Us
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center shrink-0 text-crimson-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <div data-i18n="label_address" class="text-xs uppercase tracking-wider text-titanium-400 font-semibold">Shop Address</div>
+                  <div class="text-white font-medium mt-0.5">242 Park Ave, Newark, NJ 07107</div>
+                  <a href="https://maps.google.com/?q=242+Park+Ave,+Newark,+NJ+07107" target="_blank" rel="noopener noreferrer" data-i18n="btn_directions" class="inline-flex items-center gap-1 text-xs text-crimson-400 hover:text-crimson-300 font-semibold mt-1">
+                    Open in Google Maps &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center shrink-0 text-crimson-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <div data-i18n="label_phone" class="text-xs uppercase tracking-wider text-titanium-400 font-semibold">Direct Phone</div>
+                  <a href="tel:+19734977300" class="text-white hover:text-crimson-400 font-display text-lg font-bold tracking-wide mt-0.5 block">
+                    (973) 497-7300
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center shrink-0 text-crimson-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="w-full">
+                  <div data-i18n="label_hours" class="text-xs uppercase tracking-wider text-titanium-400 font-semibold">Shop Hours</div>
+                  <div class="mt-1 space-y-1 text-titanium-200">
+                    <div class="flex justify-between">
+                      <span data-i18n="hours_mon_sat">Monday – Saturday</span>
+                      <span class="font-semibold text-white">8:30 AM – 6:30 PM</span>
+                    </div>
+                    <div class="flex justify-between text-titanium-400">
+                      <span data-i18n="hours_sun">Sunday</span>
+                      <span data-i18n="hours_closed" class="text-crimson-400 font-semibold">Closed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-white/5 text-xs text-titanium-300 border border-white/5">English</span>
+              <span class="px-2.5 py-1 rounded bg-white/5 text-xs text-titanium-300 border border-white/5">Español</span>
+              <span class="px-2.5 py-1 rounded bg-white/5 text-xs text-titanium-300 border border-white/5">Português</span>
+            </div>
+          </div>
+
+          <!-- Request Callback Form -->
+          <div class="lg:col-span-7 bg-obsidian-800/80 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <span data-i18n="form_eyebrow" class="text-xs font-bold uppercase tracking-widest text-crimson-500">Fast Shop Response</span>
+            <h2 data-i18n="form_title" class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight mt-1">
+              Request a Call or Text Back
+            </h2>
+            <p data-i18n="form_subtitle" class="text-sm text-titanium-300 mt-1 mb-6">
+              Leave your vehicle info and preferred contact method. Our team will reach out with a quote or availability.
+            </p>
+
+            <form id="callback-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="client-name" data-i18n="field_name" class="block text-xs font-semibold uppercase tracking-wider text-titanium-300 mb-1.5">Your Name *</label>
+                  <input id="client-name" type="text" required placeholder="Carlos M." class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-white placeholder-titanium-500 focus:outline-none focus:border-crimson-500 transition text-sm" />
+                </div>
+                <div>
+                  <label for="client-phone" data-i18n="field_phone" class="block text-xs font-semibold uppercase tracking-wider text-titanium-300 mb-1.5">Phone Number *</label>
+                  <input id="client-phone" type="tel" required placeholder="(973) 555-0199" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-white placeholder-titanium-500 focus:outline-none focus:border-crimson-500 transition text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="client-vehicle" data-i18n="field_vehicle" class="block text-xs font-semibold uppercase tracking-wider text-titanium-300 mb-1.5">Vehicle (Year / Make / Model)</label>
+                  <input id="client-vehicle" type="text" placeholder="2018 Honda Accord" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-white placeholder-titanium-500 focus:outline-none focus:border-crimson-500 transition text-sm" />
+                </div>
+                <div>
+                  <label for="client-service" data-i18n="field_service" class="block text-xs font-semibold uppercase tracking-wider text-titanium-300 mb-1.5">Service Needed</label>
+                  <select id="client-service" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-white focus:outline-none focus:border-crimson-500 transition text-sm">
+                    <option value="Computer Diagnostics">Computer Diagnostics — Call for Quote</option>
+                    <option value="Brake System Service">Brake System Service — Call for Quote</option>
+                    <option value="Engine & Tune-Up">Engine &amp; Tune-Up — Call for Quote</option>
+                    <option value="Oil & Fluid Maintenance">Oil &amp; Fluid Maintenance — Call for Quote</option>
+                    <option value="Suspension & Steering">Suspension &amp; Steering — Call for Quote</option>
+                    <option value="A/C, Heating & Electrical">A/C, Heating &amp; Electrical — Call for Quote</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <span data-i18n="field_method" class="block text-xs font-semibold uppercase tracking-wider text-titanium-300 mb-1.5">Preferred Reply Method</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="reply_method" value="Phone Call" checked class="peer sr-only" />
+                    <div data-i18n="method_call" class="py-2.5 px-4 rounded-xl border border-white/10 bg-obsidian-950 text-center text-sm font-semibold text-titanium-300 peer-checked:border-crimson-500 peer-checked:bg-crimson-600/15 peer-checked:text-white transition">
+                      Phone Call
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="reply_method" value="Text Message" class="peer sr-only" />
+                    <div data-i18n="method_text" class="py-2.5 px-4 rounded-xl border border-white/10 bg-obsidian-950 text-center text-sm font-semibold text-titanium-300 peer-checked:border-crimson-500 peer-checked:bg-crimson-600/15 peer-checked:text-white transition">
+                      Text Message (SMS)
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="client-notes" data-i18n="field_notes" class="block text-xs font-semibold uppercase tracking-wider text-titanium-300 mb-1.5">Notes or Symptoms (Optional)</label>
+                <textarea id="client-notes" rows="3" placeholder="Tell us what you're hearing, feeling, or dashboard lights..." class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-white placeholder-titanium-500 focus:outline-none focus:border-crimson-500 transition text-sm"></textarea>
+              </div>
+
+              <button type="submit" data-i18n="btn_submit" class="w-full py-3.5 px-6 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-crimson-600/25 transition">
+                Send Callback Request
+              </button>
+            </form>
+
+            <!-- Confirmation Box -->
+            <div id="form-confirmation" class="hidden mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-200">
+              <div class="font-bold text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span data-i18n="confirm_title">Request Ready for Felito &amp; Brothers!</span>
+              </div>
+              <p id="confirm-summary" class="mt-1 text-emerald-100/90"></p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <a id="sms-direct-link" href="sms:+19734977300" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-bold uppercase tracking-wider transition">
+                  <span data-i18n="btn_open_sms">Send via Text Now</span>
+                </a>
+                <a href="tel:+19734977300" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold uppercase tracking-wider transition">
+                  <span data-i18n="btn_call_direct">Call (973) 497-7300</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-obsidian-950 py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-titanium-400">
+        <div>
+          <span class="font-display font-bold text-white uppercase tracking-wider">Felito &amp; Brothers Auto Repair</span>
+          <span class="mx-2 text-titanium-600">•</span>
+          <span>Est. 1996 • 242 Park Ave, Newark, NJ 07107</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="tel:+19734977300" class="text-titanium-200 hover:text-crimson-400 font-semibold">(973) 497-7300</a>
+          <span>•</span>
+          <span data-i18n="footer_quote">Call for Quote on All Repairs</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        nav_diag: "Diagnostic Guide",
+        nav_services: "Services",
+        nav_contact: "Location & Hours",
+        hero_badge: "Newark Trusted Auto Care • Since 1996",
+        hero_title: "Felito & Brothers Auto Repair",
+        hero_subtitle: "Honest diagnostics, brake work, engine repair, and preventative maintenance on Park Ave. Fast service in English, Español, and Português.",
+        btn_call_now: "Call (973) 497-7300",
+        btn_callback: "Request Call / Text Back",
+        stat_exp_label: "Serving Newark",
+        stat_exp_val: "30 Years (Est. 1996)",
+        stat_quote_label: "Transparent Estimates",
+        stat_quote_val: "Call for Quote",
+        stat_lang_label: "Bilingual Team",
+        stat_lang_val: "EN / ES / PT",
+        diag_eyebrow: "Simple Symptom Checker",
+        diag_title: "Interactive Diagnostic Check Chart",
+        diag_subtitle: "Tap a common vehicle symptom below to see what our technicians inspect and what your next step should be.",
+        diag_inspect_label: "What We Inspect",
+        diag_action_label: "Recommended Next Step",
+        btn_book_symptom: "Ask About This Issue",
+        services_eyebrow: "Full-Service Repair Bay",
+        services_title: "Core Shop Services",
+        services_note: "Every vehicle receives an honest inspection before wrenching begins. Select a service to request a fast quote by call or text.",
+        quote_badge: "Call for Quote",
+        btn_select_service: "Request Quote",
+        shop_eyebrow: "Newark Shop Info",
+        shop_title: "Visit or Call Us",
+        label_address: "Shop Address",
+        btn_directions: "Open in Google Maps →",
+        label_phone: "Direct Phone",
+        label_hours: "Shop Hours",
+        hours_mon_sat: "Monday – Saturday",
+        hours_sun: "Sunday",
+        hours_closed: "Closed",
+        form_eyebrow: "Fast Shop Response",
+        form_title: "Request a Call or Text Back",
+        form_subtitle: "Leave your vehicle info and preferred contact method. Our team will reach out with a quote or availability.",
+        field_name: "Your Name *",
+        field_phone: "Phone Number *",
+        field_vehicle: "Vehicle (Year / Make / Model)",
+        field_service: "Service Needed",
+        field_method: "Preferred Reply Method",
+        method_call: "Phone Call",
+        method_text: "Text Message (SMS)",
+        field_notes: "Notes or Symptoms (Optional)",
+        btn_submit: "Send Callback Request",
+        confirm_title: "Request Ready for Felito & Brothers!",
+        btn_open_sms: "Send via Text Now",
+        btn_call_direct: "Call (973) 497-7300",
+        footer_quote: "Call for Quote on All Repairs"
+      },
+      es: {
+        nav_diag: "Guía de Diagnóstico",
+        nav_services: "Servicios",
+        nav_contact: "Ubicación y Horario",
+        hero_badge: "Taller de Confianza en Newark • Desde 1996",
+        hero_title: "Felito & Brothers Auto Repair",
+        hero_subtitle: "Diagnóstico honesto, frenos, reparación de motores y mantenimiento en Park Ave. Atención rápida en Español, English y Português.",
+        btn_call_now: "Llamar (973) 497-7300",
+        btn_callback: "Pedir Llamada o Texto",
+        stat_exp_label: "Sirviendo a Newark",
+        stat_exp_val: "30 Años (Desde 1996)",
+        stat_quote_label: "Presupuestos Claros",
+        stat_quote_val: "Llamar para Cotizar",
+        stat_lang_label: "Equipo Multilingüe",
+        stat_lang_val: "EN / ES / PT",
+        diag_eyebrow: "Guía Rápida de Síntomas",
+        diag_title: "Tabla Interactiva de Diagnóstico",
+        diag_subtitle: "Selecciona un síntoma común para ver qué revisan nuestros técnicos y cuál es el siguiente paso.",
+        diag_inspect_label: "Qué Revisamos",
+        diag_action_label: "Siguiente Paso Recomendado",
+        btn_book_symptom: "Consultar Este Problema",
+        services_eyebrow: "Taller Mecánico Completo",
+        services_title: "Servicios Principales",
+        services_note: "Cada auto recibe una revisión honesta antes de empezar. Elige un servicio para pedir cotización por llamada o texto.",
+        quote_badge: "Llamar para Cotizar",
+        btn_select_service: "Pedir Cotización",
+        shop_eyebrow: "Información del Taller",
+        shop_title: "Visítanos o Llámanos",
+        label_address: "Dirección del Taller",
+        btn_directions: "Abrir en Google Maps →",
+        label_phone: "Teléfono Directo",
+        label_hours: "Horario de Atención",
+        hours_mon_sat: "Lunes – Sábado",
+        hours_sun: "Domingo",
+        hours_closed: "Cerrado",
+        form_eyebrow: "Respuesta Rápida",
+        form_title: "Solicita una Llamada o Mensaje",
+        form_subtitle: "Déjanos los datos de tu auto y cómo prefieres que te contactemos para darte precio o disponibilidad.",
+        field_name: "Tu Nombre *",
+        field_phone: "Número de Teléfono *",
+        field_vehicle: "Vehículo (Año / Marca / Modelo)",
+        field_service: "Servicio Necesario",
+        field_method: "Método de Respuesta Preferido",
+        method_call: "Llamada Telefónica",
+        method_text: "Mensaje de Texto (SMS)",
+        field_notes: "Notas o Síntomas (Opcional)",
+        btn_submit: "Enviar Solicitud",
+        confirm_title: "¡Solicitud Lista para Felito & Brothers!",
+        btn_open_sms: "Enviar por Texto Ahora",
+        btn_call_direct: "Llamar (973) 497-7300",
+        footer_quote: "Llamar para Cotizar Cualquier Reparación"
+      },
+      pt: {
+        nav_diag: "Guia de Diagnóstico",
+        nav_services: "Serviços",
+        nav_contact: "Localização e Horário",
+        hero_badge: "Oficina de Confiança em Newark • Desde 1996",
+        hero_title: "Felito & Brothers Auto Repair",
+        hero_subtitle: "Diagnóstico honesto, freios, reparo de motores e manutenção preventiva na Park Ave. Atendimento em Português, English e Español.",
+        btn_call_now: "Ligar (973) 497-7300",
+        btn_callback: "Pedir Ligação ou SMS",
+        stat_exp_label: "Atendendo Newark",
+        stat_exp_val: "30 Anos (Desde 1996)",
+        stat_quote_label: "Orçamento Transparente",
+        stat_quote_val: "Ligue para Orçamento",
+        stat_lang_label: "Equipe Multilíngue",
+        stat_lang_val: "EN / ES / PT",
+        diag_eyebrow: "Verificador Simples",
+                diag_title: "Tabela Interativa de Diagnóstico",
+        diag_subtitle: "Toque em um sintoma comum abaixo para ver o que nossos mecânicos verificam e o próximo passo.",
+        diag_inspect_label: "O Que Verificamos",
+        diag_action_label: "Próximo Passo Recomendado",
+        btn_book_symptom: "Perguntar Sobre Isso",
+        services_eyebrow: "Oficina Completa",
+        services_title: "Principais Serviços",
+        services_note: "Cada veículo passa por uma inspeção honesta antes do serviço. Selecione um serviço para pedir orçamento por ligação ou SMS.",
+        quote_badge: "Ligue para Orçamento",
+        btn_select_service: "Pedir Orçamento",
+        shop_eyebrow: "Informações da Oficina",
+        shop_title: "Visite ou Ligue",
+        label_address: "Endereço da Oficina",
+        btn_directions: "Abrir no Google Maps →",
+        label_phone: "Telefone Direto",
+        label_hours: "Horário de Funcionamento",
+        hours_mon_sat: "Segunda – Sábado",
+        hours_sun: "Domingo",
+        hours_closed: "Fechado",
+        form_eyebrow: "Resposta Rápida",
+        form_title: "Peça uma Ligação ou Mensagem",
+        form_subtitle: "Informe os dados do seu veículo e como prefere receber nosso retorno com orçamento ou horário.",
+        field_name: "Seu Nome *",
+        field_phone: "Telefone *",
+        field_vehicle: "Veículo (Ano / Marca / Modelo)",
+        field_service: "Serviço Desejado",
+        field_method: "Preferência de Contato",
+        method_call: "Ligação Telefônica",
+        method_text: "Mensagem de Texto (SMS)",
+        field_notes: "Observações ou Sintomas (Opcional)",
+        btn_submit: "Enviar Pedido",
+        confirm_title: "Pedido Pronto para Felito & Brothers!",
+        btn_open_sms: "Enviar por SMS Agora",
+        btn_call_direct: "Ligar (973) 497-7300",
+        footer_quote: "Ligue para Orçamento em Todos os Reparos"
+      }
+    };
+
+    const symptomsData = [
+      {
+        id: "cel",
+        serviceValue: "Computer Diagnostics",
+        title: { en: "Check Engine Light", es: "Luz de Check Engine", pt: "Luz de Check Engine" },
+        tag: { en: "OBD-II Scan", es: "Escaneo OBD-II", pt: "Scanner OBD-II" },
+        inspect: {
+          en: "Full OBD-II fault code scan, live sensor readings, oxygen/fuel trim data, and under-hood visual check for loose hoses or wiring.",
+          es: "Escaneo completo de códigos OBD-II, lectura de sensores en vivo y revisión visual de mangueras y cableado bajo el capó.",
+          pt: "Leitura completa de códigos OBD-II, dados dos sensores em tempo real e inspeção visual de mangueiras e chicotes."
+        },
+        action: {
+          en: "Safe to drive short distances if the light is steady; call right away if the light is flashing or the engine loses power.",
+          es: "Si la luz está fija puedes conducir distancias cortas; llámanos de inmediato si parpadea o pierde fuerza.",
+          pt: "Se a luz estiver fixa, pode dirigir por curtas distâncias; ligue imediatamente se estiver piscando ou falhando."
+        }
+      },
+      {
+        id: "brakes",
+        serviceValue: "Brake System Service",
+        title: { en: "Squeaking or Grinding Brakes", es: "Frenos Chirriando o Raspando", pt: "Freios Chiando ou Raspando" },
+        tag: { en: "Safety Priority", es: "Prioridad de Seguridad", pt: "Prioridade de Segurança" },
+        inspect: {
+          en: "Brake pad thickness, rotor surface wear, caliper slide pins, brake fluid condition, and hydraulic lines at all four wheels.",
+          es: "Grosor de pastillas, desgaste de discos, mordazas, líquido de frenos y líneas hidráulicas en las cuatro ruedas.",
+          pt: "Espessura das pastilhas, desgaste dos discos, pinças, fluido de freio e linhas hidráulicas nas quatro rodas."
+        },
+        action: {
+          en: "Have brakes checked promptly—catching worn pads early prevents costly rotor damage and keeps stopping distances safe.",
+          es: "Revísalos pronto: cambiar pastillas a tiempo evita dañar los discos y mantiene tu frenado seguro.",
+          pt: "Verifique logo: trocar pastilhas gastas cedo evita danos aos discos e mantém a frenagem segura."
+        }
+      },
+      {
+        id: "idle",
+        serviceValue: "Engine & Tune-Up",
+        title: { en: "Rough Idle / Vibration", es: "Motor Inestable / Vibración", pt: "Marcha Lenta Irregular / Vibração" },
+        tag: { en: "Engine & Mounts", es: "Motor y Soportes", pt: "Motor e Coxins" },
+        inspect: {
+          en: "Spark plugs, ignition coils, air/fuel intake system, vacuum leaks, and engine/transmission mount integrity.",
+          es: "Bujías, bobinas de encendido, sistema de admisión, fugas de vacío y estado de los soportes del motor.",
+          pt: "Velas de ignição, bobinas, sistema de admissão, entradas de ar falsas e coxins do motor e câmbio."
+        },
+        action: {
+          en: "Call or text us your vehicle year and model so we can schedule a diagnostic check before misfires affect your catalytic converter.",
+          es: "Llámanos o escríbenos con el año y modelo de tu auto para revisarlo antes de que las fallas dañen el catalizador.",
+          pt: "Ligue ou envie mensagem com ano e modelo do carro para avaliarmos antes que falhas afetem o catalisador."
+        }
+      },
+      {
+        id: "battery",
+        serviceValue: "A/C, Heating & Electrical",
+        title: { en: "Battery / Won't Start", es: "Batería / No Enciende", pt: "Bateria / Não Liga" },
+        tag: { en: "Starting & Charging", es: "Arranque y Carga", pt: "Partida e Carga" },
+        inspect: {
+          en: "Battery cold-cranking health, alternator charging output, starter draw, and battery terminal/ground connections.",
+          es: "Carga y vida útil de la batería, salida del alternador, motor de arranque y limpieza de terminales.",
+          pt: "Capacidade da bateria, carga do alternador, motor de arranque e conexões dos terminais."
+        },
+        action: {
+          en: "Call the shop—if a jump-start gets you rolling, bring it straight to 242 Park Ave so we can test the alternator before shutting it off.",
+          es: "Llámanos: si logras pasarlo de corriente, tráelo directo a 242 Park Ave para probar el alternador antes de apagarlo.",
+          pt: "Ligue para a oficina: se conseguir fazer chupeta, traga direto para 242 Park Ave para testarmos o alternador."
+        }
+      },
+      {
+        id: "ac",
+        serviceValue: "A/C, Heating & Electrical",
+        title: { en: "A/C Not Cooling", es: "Aire Acondicionado No Enfría", pt: "Ar-Condicionado Não Gela" },
+        tag: { en: "Climate Control", es: "Climatización", pt: "Climatização" },
+        inspect: {
+          en: "Refrigerant pressure levels, A/C compressor clutch engagement, condenser fan operation, cabin filter, and leak detection.",
+          es: "Presión de refrigerante, activación del compresor, ventilador del condensador, filtro de cabina y detección de fugas.",
+          pt: "Pressão do gás refrigerante, embreagem do compressor, ventoinha do condensador, filtro de cabine e vazamentos."
+        },
+        action: {
+          en: "Request a quote so we can check system pressure and find any leaks instead of simply topping off refrigerant.",
+          es: "Pide una cotización para revisar la presión y detectar fugas en lugar de solo recargar gas.",
+          pt: "Peça um orçamento para verificarmos a pressão e vazamentos em vez de apenas completar o gás."
+        }
+      },
+      {
+        id: "steering",
+        serviceValue: "Suspension & Steering",
+        title: { en: "Steering Pull / Suspension", es: "Dirección Desviada / Suspensión", pt: "Direção Puxando / Suspensão" },
+        tag: { en: "Ride & Handling", es: "Dirección y Manejo", pt: "Direção e Estabilidade" },
+        inspect: {
+          en: "Tie rods, ball joints, control arm bushings, struts/shocks, wheel bearings, and uneven tire wear patterns.",
+          es: "Terminales de dirección, rótulas, bujes, amortiguadores, baleros de rueda y desgaste irregular de llantas.",
+          pt: "Terminais de direção, pivôs, buchas de bandeja, amortecedores, rolamentos e desgaste irregular dos pneus."
+        },
+        action: {
+          en: "Have suspension parts inspected promptly to prevent rapid tire wear and keep steering predictable on Newark streets.",
+          es: "Revisa la suspensión pronto para evitar el desgaste rápido de llantas y mantener el control al manejar.",
+          pt: "Inspecione a suspensão logo para evitar desgaste rápido dos pneus e manter a direção firme."
+        }
+      }
+    ];
+
+    const servicesData = [
+      {
+        value: "Computer Diagnostics",
+        title: { en: "Computer Diagnostics", es: "Diagnóstico Computarizado", pt: "Diagnóstico Computadorizado" },
+        desc: {
+          en: "Check engine lights, ABS/airbag warnings, sensor testing, and electrical troubleshooting.",
+          es: "Luz de check engine, alertas ABS/airbag, prueba de sensores y fallas eléctricas.",
+          pt: "Luz de check engine, alertas ABS/airbag, teste de sensores e falhas elétricas."
+        }
+      },
+      {
+        value: "Brake System Service",
+        title: { en: "Brake System Service", es: "Servicio de Frenos", pt: "Serviço de Freios" },
+        desc: {
+          en: "Brake pads, rotors, calipers, brake lines, and hydraulic fluid flushes for confident stopping.",
+          es: "Pastillas, discos, mordazas, líneas de freno y cambio de líquido hidráulico.",
+          pt: "Pastilhas, discos, pinças, linhas de freio e troca de fluido hidráulico."
+        }
+      },
+      {
+        value: "Engine & Tune-Up",
+        title: { en: "Engine & Tune-Up", es: "Motor y Afinación", pt: "Motor e Revisão Geral" },
+        desc: {
+          en: "Spark plugs, ignition coils, belts, hoses, timing components, and complete engine repairs.",
+          es: "Bujías, bobinas, bandas, mangueras, distribución y reparaciones completas de motor.",
+          pt: "Velas, bobinas, correias, mangueiras, sincronismo e reparos completos de motor."
+        }
+      },
+      {
+        value: "Oil & Fluid Maintenance",
+        title: { en: "Oil & Fluid Maintenance", es: "Cambio de Aceite y Fluidos", pt: "Troca de Óleo e Fluidos" },
+        desc: {
+          en: "Synthetic & conventional oil changes, filters, transmission fluid, coolant, and multi-point checks.",
+          es: "Aceite sintético y convencional, filtros, transmisión, anticongelante y revisión general.",
+          pt: "Óleo sintético e convencional, filtros, fluido de transmissão, arrefecimento e inspeção."
+        }
+      },
+      {
+        value: "Suspension & Steering",
+        title: { en: "Suspension & Steering", es: "Suspensión y Dirección", pt: "Suspensão e Direção" },
+        desc: {
+          en: "Struts, shocks, control arms, ball joints, tie rods, and wheel bearing replacements.",
+          es: "Amortiguadores, horquillas, rótulas, terminales de dirección y baleros de rueda.",
+          pt: "Amortecedores, bandejas, pivôs, terminais de direção e rolamentos de roda."
+        }
+      },
+      {
+        value: "A/C, Heating & Electrical",
+        title: { en: "A/C, Heating & Electrical", es: "A/C, Calefacción y Eléctrico", pt: "Ar-Condicionado e Elétrica" },
+        desc: {
+          en: "A/C recharge & leak repair, heater cores, alternators, starters, and battery replacements.",
+          es: "Recarga y fugas de A/C, calefacción, alternadores, marchas y baterías nuevas.",
+          pt: "Recarga e vazamentos de A/C, aquecimento, alternadores, motores de arranque e baterias."
+        }
+      }
+    ];
+
+    let currentLang = "en";
+    let activeSymptomId = "cel";
+
+    function renderDiagnosticTabs() {
+      const container = document.getElementById("diagnostic-tabs");
+      container.innerHTML = "";
+      symptomsData.forEach((item) => {
+        const isActive = item.id === activeSymptomId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left px-4 py-3.5 rounded-xl border transition flex items-center justify-between gap-3 ${
+          isActive
+            ? "bg-crimson-600/15 border-crimson-500 text-white shadow-lg shadow-crimson-600/10"
+            : "bg-obsidian-800/60 border-white/10 text-titanium-300 hover:border-white/25 hover:text-white"
+        }`;
+        btn.innerHTML = `
+          <span class="font-semibold text-sm">${item.title[currentLang]}</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${ isActive ? "bg-crimson-600 text-white" : "bg-white/5 text-titanium-400" }">${item.tag[currentLang]}</span>
+        `;
+        btn.addEventListener("click", () => {
+          activeSymptomId = item.id;
+          renderDiagnosticTabs();
+          renderDiagnosticDetail();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderDiagnosticDetail() {
+      const item = symptomsData.find((s) => s.id === activeSymptomId) || symptomsData[0];
+      document.getElementById("diag-detail-tag").textContent = item.tag[currentLang];
+      document.getElementById("diag-detail-title").textContent = item.title[currentLang];
+      document.getElementById("diag-detail-inspect").textContent = item.inspect[currentLang];
+      document.getElementById("diag-detail-action").textContent = item.action[currentLang];
+
+      const bookBtn = document.getElementById("diag-book-btn");
+      bookBtn.onclick = () => {
+        selectServiceAndScroll(item.serviceValue, item.title[currentLang]);
+      };
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("services-grid");
+      grid.innerHTML = "";
+      const t = translations[currentLang];
+
+      servicesData.forEach((srv) => {
+        const card = document.createElement("div");
+        card.className = "bg-obsidian-800/80 border border-white/10 hover:border-crimson-500/50 rounded-2xl p-6 flex flex-col justify-between transition group";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-crimson-600/15 border border-crimson-500/30 text-crimson-400 text-xs font-bold uppercase tracking-wider">
+                ${t.quote_badge}
+              </span>
+              <span class="w-2 h-2 rounded-full bg-titanium-600 group-hover:bg-crimson-500 transition"></span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white uppercase tracking-tight">${srv.title[currentLang]}</h3>
+            <p class="text-sm text-titanium-300 mt-2 leading-relaxed">${srv.desc[currentLang]}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+            <button type="button" class="text-xs font-bold uppercase tracking-wider text-crimson-400 hover:text-crimson-300 transition flex items-center gap-1">
+              <span>${t.btn_select_service}</span>
+              <span>&rarr;</span>
+            </button>
+            <a href="tel:+19734977300" class="text-xs text-titanium-400 hover:text-white font-semibold">(973) 497-7300</a>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          selectServiceAndScroll(srv.value);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function selectServiceAndScroll(serviceValue, notePrefix = "") {
+      const select = document.getElementById("client-service");
+      select.value = serviceValue;
+      if (notePrefix) {
+        const notes = document.getElementById("client-notes");
+        if (!notes.value) {
+          notes.value = notePrefix + " — ";
+        }
+      }
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-lang") === lang;
+        btn.className = `lang-btn px-2.5 py-1 rounded text-xs font-bold transition ${
+          isCurrent ? "bg-crimson-600 text-white" : "text-titanium-300 hover:text-white"
+        }`;
+      });
+
+      renderDiagnosticTabs();
+      renderDiagnosticDetail();
+      renderServices();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+    });
+
+    // Form Submission Handler
+    document.getElementById("callback-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("client-name").value.trim();
+      const phone = document.getElementById("client-phone").value.trim();
+      const vehicle = document.getElementById("client-vehicle").value.trim() || "Vehicle not specified";
+      const service = document.getElementById("client-service").value;
+      const method = document.querySelector('input[name="reply_method"]:checked').value;
+      const notes = document.getElementById("client-notes").value.trim();
+
+      const summary = `${name} (${phone}) • ${vehicle} • ${service} • Preferred reply: ${method}`;
+      document.getElementById("confirm-summary").textContent = summary;
+
+      const smsBody = encodeURIComponent(
+        `Hi Felito & Brothers Auto Repair, I'd like a quote.\nName: ${name}\nPhone: ${phone}\nVehicle: ${vehicle}\nService: ${service}\nPreferred Reply: ${method}${notes ? `\nNotes: ${notes}` : ""}`
+      );
+      document.getElementById("sms-direct-link").href = `sms:+19734977300?body=${smsBody}`;
+
+      const confirmBox = document.getElementById("form-confirmation");
+      confirmBox.classList.remove("hidden");
+      confirmBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // Subtle Ambient Canvas Background
+    (function initAmbientCanvas() {
+      const canvas = document.getElementById("ambient-canvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        particles = Array.from({ length: 32 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.5,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22,
+          crimson: Math.random() > 0.65
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        const g1 = ctx.createRadialGradient(width * 0.82, height * 0.15, 20, width * 0.82, height * 0.15, width * 0.45);
+        g1.addColorStop(0, "rgba(220, 38, 38, 0.12)");
+        g1.addColorStop(1, "rgba(10, 11, 14, 0)");
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, width, height);
+
+        const g2 = ctx.createRadialGradient(width * 0.15, height * 0.75, 20, width * 0.15, height * 0.75, width * 0.4);
+        g2.addColorStop(0, "rgba(148, 163, 184, 0.07)");
+        g2.addColorStop(1, "rgba(10, 11, 14, 0)");
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, width, height);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.crimson ? "rgba(239, 68, 68, 0.35)" : "rgba(203, 213, 225, 0.22)";
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+
+    // Initialize default English view
+    applyLanguage("en");
+  </script>
+</body>
+</html>
+
+          
+   
