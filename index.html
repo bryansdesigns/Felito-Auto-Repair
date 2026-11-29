@@ -2606,6 +2606,80 @@
 })();
   </script>
   
+  <script>
+(function () {
+  const LOGO_SRC = "./logo.png";
+
+  function applyLogoThemeAndBadge() {
+    // 1. Top emblem image
+    const header = document.querySelector("header") || document.body.firstElementChild;
+    if (header) {
+      const imgs = header.querySelectorAll("img");
+      if (imgs.length > 0) {
+        imgs[0].src = LOGO_SRC;
+        imgs[0].alt = "Felito & Brothers Auto Repair Logo";
+        imgs[0].className = "w-11 h-11 rounded-lg object-cover border border-red-500/50 bg-zinc-950 shrink-0";
+      } else {
+        const brandRow = header.querySelector("div");
+        if (brandRow && !document.getElementById("felitoHeaderLogo")) {
+          const logoImg = document.createElement("img");
+          logoImg.id = "felitoHeaderLogo";
+          logoImg.src = LOGO_SRC;
+          logoImg.alt = "Felito & Brothers Auto Repair Logo";
+          logoImg.className = "w-11 h-11 rounded-lg object-cover border border-red-500/50 bg-zinc-950 shrink-0";
+          brandRow.prepend(logoImg);
+        }
+      }
+
+      // 2. Add "Since 1996" pill if not already there
+      if (!document.getElementById("since1996Badge")) {
+        const titleEl = header.querySelector("h1, h2") || header.querySelector("div");
+        if (titleEl && titleEl.parentElement) {
+          const badge = document.createElement("span");
+          badge.id = "since1996Badge";
+          badge.textContent = "Since 1996";
+          badge.className =
+            "ml-2 inline-block align-middle px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded bg-red-600/20 text-red-300 border border-red-500/40";
+          titleEl.insertAdjacentElement("afterend", badge);
+        }
+      }
+    }
+
+    // 3. Red, charcoal, and silver theme accents
+    const styleId = "felitoLogoThemeOverride";
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement("style");
+      style.id = styleId;
+      style.textContent = `
+        body {
+          background-color: #09090b !important;
+          color: #f4f4f5 !important;
+        }
+        .bg-amber-500, .bg-amber-400, [class*="bg-amber-500"], [class*="bg-amber-400"] {
+          background-color: #dc2626 !important;
+          color: #ffffff !important;
+        }
+        .hover\\:bg-amber-400:hover, [class*="hover:bg-amber-400"]:hover {
+          background-color: #ef4444 !important;
+        }
+        .text-amber-300, .text-amber-400, .text-amber-500,
+        [class*="text-amber-300"], [class*="text-amber-400"], [class*="text-amber-500"] {
+          color: #f87171 !important;
+        }
+        .border-amber-400, .border-amber-500,
+        [class*="border-amber-400"], [class*="border-amber-500"] {
+          border-color: rgba(239, 68, 68, 0.55) !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  }
+
+  applyLogoThemeAndBadge();
+  window.addEventListener("DOMContentLoaded", applyLogoThemeAndBadge);
+  setTimeout(applyLogoThemeAndBadge, 150);
+})();
+  </script>
   
 </body>
 </html>
