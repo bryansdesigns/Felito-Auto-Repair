@@ -2680,6 +2680,130 @@
   setTimeout(applyLogoThemeAndBadge, 150);
 })();
   </script>
+  <script>
+(function () {
+  function createCarIconSvg() {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("class", "w-5 h-5 text-red-400 shrink-0");
+
+    const body = document.createElementNS(svgNS, "path");
+    body.setAttribute("d", "M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13");
+    const cabin = document.createElementNS(svgNS, "path");
+    cabin.setAttribute("d", "M5 13h14v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5z");
+    const leftWheel = document.createElementNS(svgNS, "circle");
+    leftWheel.setAttribute("cx", "7.5");
+    leftWheel.setAttribute("cy", "14.5");
+    leftWheel.setAttribute("r", "1");
+    const rightWheel = document.createElementNS(svgNS, "circle");
+    rightWheel.setAttribute("cx", "16.5");
+    rightWheel.setAttribute("cy", "14.5");
+    rightWheel.setAttribute("r", "1");
+
+    svg.appendChild(body);
+    svg.appendChild(cabin);
+    svg.appendChild(leftWheel);
+    svg.appendChild(rightWheel);
+    return svg;
+  }
+
+  function fixEmblemAndColors() {
+    // 1. Remove broken logo image if added earlier
+    const brokenLogo = document.getElementById("felitoHeaderLogo");
+    if (brokenLogo) brokenLogo.remove();
+
+    document.querySelectorAll("header img").forEach((img) => {
+      if (!img.complete || img.naturalWidth === 0) {
+        const parent = img.parentElement;
+        if (parent && parent.children.length === 1) {
+          parent.remove();
+        } else {
+          img.remove();
+        }
+      }
+    });
+
+    // 2. Replace the little tire/wheel icon next to the shop name with a car icon
+    const header = document.querySelector("header") || document.body.firstElementChild;
+    if (header) {
+      const candidateIcon =
+        header.querySelector("svg") ||
+        header.querySelector('[class*="rounded-full"], [class*="rounded-xl"], [class*="rounded-lg"]');
+
+      if (candidateIcon && !candidateIcon.dataset.carReplaced) {
+        const wrapper = document.createElement("div");
+        wrapper.dataset.carReplaced = "true";
+        wrapper.className =
+          "w-10 h-10 rounded-xl bg-red-950/70 border border-red-500/40 flex items-center justify-center shrink-0";
+        wrapper.appendChild(createCarIconSvg());
+        candidateIcon.replaceWith(wrapper);
+      }
+
+      // 3. Ensure "Since 1996" badge is cleanly placed without crowding
+      const titleEl = header.querySelector("h1, h2");
+      if (titleEl && !document.getElementById("since1996Badge")) {
+        const badge = document.createElement("span");
+        badge.id = "since1996Badge";
+        badge.textContent = "Since 1996";
+        badge.className =
+          "mt-1 inline-block px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded bg-red-950/80 text-red-300 border border-red-500/40";
+        titleEl.insertAdjacentElement("afterend", badge);
+      }
+    }
+
+    // 4. Sweep remaining amber/orange buttons, bars, and glows to red & charcoal
+    const styleId = "felitoRedCharcoalSweep";
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement("style");
+      style.id = styleId;
+      style.textContent = `
+        body {
+          background-color: #09090b !important;
+          color: #f4f4f5 !important;
+        }
+        [class*="bg-amber-"], [class*="bg-orange-"] {
+          background-color: #dc2626 !important;
+          color: #ffffff !important;
+        }
+        [class*="hover:bg-amber-"]:hover, [class*="hover:bg-orange-"]:hover {
+          background-color: #ef4444 !important;
+        }
+        [class*="text-amber-"], [class*="text-orange-"] {
+          color: #f87171 !important;
+        }
+        [class*="border-amber-"], [class*="border-orange-"] {
+          border-color: rgba(239, 68, 68, 0.45) !important;
+        }
+        [class*="from-amber-"], [class*="via-amber-"], [class*="to-amber-"],
+        [class*="from-orange-"], [class*="via-orange-"], [class*="to-orange-"] {
+          --tw-gradient-from: rgba(185, 28, 28, 0.28) !important;
+          --tw-gradient-to: rgba(24, 24, 27, 0) !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Also catch any inline orange/amber backgrounds or radial glows
+    document.querySelectorAll("*").forEach((el) => {
+      const bg = el.style && el.style.background;
+      if (bg && (/amber|orange|#f59e0b|#f97316|#ea580c|245,\s*158,\s*11|249,\s*115,\s*22/i.test(bg))) {
+        el.style.background = "linear-gradient(180deg, rgba(153, 27, 27, 0.22) 0%, rgba(9, 9, 11, 0) 100%)";
+      }
+    });
+  }
+
+  fixEmblemAndColors();
+  window.addEventListener("DOMContentLoaded", fixEmblemAndColors);
+  setTimeout(fixEmblemAndColors, 150);
+  setTimeout(fixEmblemAndColors, 500);
+})();
+  </script>
   
 </body>
 </html>
