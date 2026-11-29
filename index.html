@@ -2108,6 +2108,101 @@
   );
 })();
   </script>
+  <script>
+(function () {
+  const labels = {
+    en: { badge: "Quote on Inspection", optionSuffix: " — Call for Quote" },
+    es: { badge: "Cotización al Revisar", optionSuffix: " — Pedir Cotización" },
+    pt: { badge: "Orçamento na Revisão", optionSuffix: " — Pedir Orçamento" }
+  };
+
+  function cleanFakePrices() {
+    const lang = (typeof currentLang === "string" && labels[currentLang]) ? currentLang : "en";
+    const cfg = labels[lang];
+
+    // Replace dollar price tags on service cards
+    document.querySelectorAll("#servicesGrid > div").forEach((card) => {
+      const topRow = card.querySelector("div > div");
+      if (topRow && topRow.children.length >= 2) {
+        const priceEl = topRow.children[1];
+        if (priceEl && priceEl.textContent.includes("$")) {
+          priceEl.textContent = cfg.badge;
+          priceEl.className = "text-xs font-semibold text-amber-300";
+        }
+      }
+    });
+
+    // Clean dollar amounts out of callback dropdown options
+    document.querySelectorAll("#callbackSection select option, #callbackForm select option, select option").forEach((opt) => {
+      if (opt.textContent.includes("$")) {
+        const baseName = opt.textContent.replace(/\s*\([^)]*\$[^)]*\)\s*/g, "").trim();
+        opt.textContent = baseName + cfg.optionSuffix;
+      }
+    });
+  }
+
+  cleanFakePrices();
+  window.addEventListener("DOMContentLoaded", cleanFakePrices);
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setTimeout(cleanFakePrices, 40));
+  });
+})();
+  </script>
+  <script>
+(function () {
+  function fix3DCarWheelsAndCamera() {
+    if (typeof drawWheel3D === "function" && typeof drawBox3D === "function") {
+      window.drawWheel3D = function (wx, wy, wz, width, height) {
+        drawBox3D(
+          wx,
+          wy - 0.08,
+          wz,
+          0.18,
+          0.34,
+          0.34,
+          {
+            front: "#0f172a",
+            back: "#0f172a",
+            left: "#1e293b",
+            right: "#1e293b",
+            top: "#334155",
+            bottom: "#090d16",
+            stroke: "rgba(148,163,184,0.35)"
+          },
+          width,
+          height
+        );
+      };
+    }
+
+    if (typeof project3D === "function" && typeof yaw === "number" && typeof pitch === "number") {
+      window.project3D = function (x, y, z, width, height) {
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        const rx = x * cosY + z * sinY;
+        const rz = -x * sinY + z * cosY;
+
+        const cosP = Math.cos(pitch);
+        const sinP = Math.sin(pitch);
+        const ry = y * cosP - rz * sinP;
+        const depth = y * sinP + rz * cosP + 8.8;
+
+        const fov = Math.min(width, height) * 0.78;
+        const scale = fov / Math.max(2.2, depth);
+        const sx = width * 0.5 + rx * scale;
+        const sy = height * 0.56 - ry * scale;
+
+        return { sx, sy, depth, scale };
+      };
+    }
+  }
+
+  fix3DCarWheelsAndCamera();
+  window.addEventListener("DOMContentLoaded", fix3DCarWheelsAndCamera);
+  setTimeout(fix3DCarWheelsAndCamera, 100);
+})();
+  </script>
+  
   
 </body>
 </html>
