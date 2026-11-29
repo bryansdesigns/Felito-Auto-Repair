@@ -1061,6 +1061,38 @@
     // Initialize default English view
     applyLanguage("en");
   </script>
+  <script>
+document.addEventListener("click", function (e) {
+  const target = e.target.closest("button, a");
+  if (!target) return;
+
+  const text = target.textContent.toLowerCase();
+  const select = document.querySelector("#client-service, select");
+  const formSection = document.querySelector("#contact, #callback-form, form");
+
+  // Update symptom details when a symptom button is clicked
+  if (target.closest("#diagnostic-tabs, [id*='symptom'], [id*='diag']")) {
+    const label = target.textContent.trim();
+    const titleEl = document.querySelector("#diag-detail-title, [id*='detail-title']");
+    if (titleEl && label) titleEl.textContent = label.split("\n")[0].trim();
+  }
+
+  // Match dropdown option and scroll to callback/quote section
+  if (text.includes("quote") || text.includes("callback") || text.includes("cotiz") || text.includes("orçamento")) {
+    if (select) {
+      const match = Array.from(select.options).find(opt =>
+        text.includes(opt.value.toLowerCase()) || text.includes(opt.text.toLowerCase().split("—")[0].trim())
+      );
+      if (match) select.value = match.value;
+    }
+    if (formSection) {
+      e.preventDefault();
+      formSection.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+});
+  </script>
+  
 </body>
 </html>
 
