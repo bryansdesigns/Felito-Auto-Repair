@@ -1092,6 +1092,114 @@ document.addEventListener("click", function (e) {
   }
 });
   </script>
+  <script>
+(function () {
+  const map = {
+    "check engine": {
+      service: "Computer Diagnostics",
+      inspect: "We scan onboard computer fault codes and check ignition coils, spark plugs, oxygen sensors, fuel trim, and vacuum lines.",
+      next: "If the light is steady, schedule a scan soon; if it is flashing or the engine runs rough, request a callback or call right away."
+    },
+    "brake": {
+      service: "Brake System Service",
+      inspect: "We check brake pad thickness, rotor wear, calipers, brake lines, and brake fluid across all four wheels.",
+      next: "Have brakes checked promptly so worn pads do not damage rotors or increase stopping distance."
+    },
+    "idle": {
+      service: "Engine & Tune-Up",
+      inspect: "We check spark plugs, ignition coils, intake/fuel delivery, vacuum leaks, and engine or transmission mounts.",
+      next: "Request a quote with your vehicle year, make, and model so we can diagnose the rough idle or vibration."
+    },
+    "battery": {
+      service: "A/C, Heating & Electrical",
+      inspect: "We test battery health, alternator charging output, starter draw, and battery cables or ground connections.",
+      next: "If a jump-start gets you going, head to 242 Park Ave or request a callback so we can test the battery and alternator."
+    },
+    "a/c": {
+      service: "A/C, Heating & Electrical",
+      inspect: "We check refrigerant pressure, compressor operation, cooling fans, cabin airflow, and potential leaks.",
+      next: "Request a quote so we can test A/C pressure and check for leaks instead of guessing."
+    },
+    "steering": {
+      service: "Suspension & Steering",
+      inspect: "We inspect tie rods, ball joints, control arms, struts or shocks, wheel bearings, and tire wear.",
+      next: "Have steering and suspension inspected soon to keep handling steady and prevent uneven tire wear."
+    }
+  };
+
+  let activeService = "";
+
+  function selectService(hint) {
+    const select = document.querySelector("#client-service, select");
+    if (!select) return;
+    const h = (hint || activeService || "").toLowerCase();
+    const opt = Array.from(select.options).find((o) => {
+      const v = o.value.toLowerCase();
+      const t = o.text.toLowerCase();
+      if (h.includes("brake") && (v.includes("brake") || t.includes("brake"))) return true;
+      if (h.includes("idle") && (v.includes("engine") || t.includes("engine"))) return true;
+      if (h.includes("battery") && (v.includes("electrical") || t.includes("electrical"))) return true;
+      if (h.includes("a/c") && (v.includes("a/c") || t.includes("a/c"))) return true;
+      if (h.includes("steering") && (v.includes("suspension") || t.includes("suspension"))) return true;
+      if (h.includes("check engine") && (v.includes("diag") || t.includes("diag"))) return true;
+      return h && (h.includes(v) || h.includes(t.split("—")[0].trim()));
+    });
+    if (opt) {
+      select.value = opt.value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const el = e.target.closest("button, [role='button'], a");
+    if (!el) return;
+
+    const raw = el.textContent.trim();
+    const low = raw.toLowerCase();
+    const isQuote =
+      low.includes("call for quote") ||
+      low.includes("request quote") ||
+      low.includes("callback") ||
+      low.includes("cotiz") ||
+      low.includes("orçamento");
+
+    const key = Object.keys(map).find((k) => low.includes(k));
+    if (key && !isQuote) {
+      const item = map[key];
+      activeService = item.service;
+
+      const title = document.querySelector("#diag-detail-title");
+      const inspect = document.querySelector("#diag-detail-inspect");
+      const action = document.querySelector("#diag-detail-action");
+      if (title) title.textContent = raw.split("\n")[0].trim();
+      if (inspect) inspect.textContent = item.inspect;
+      if (action) action.textContent = item.next;
+
+      const box = el.closest("section") || document;
+      box.querySelectorAll("button, [role='button']").forEach((btn) => {
+        const matchKey = Object.keys(map).find((k) => btn.textContent.toLowerCase().includes(k));
+        if (!matchKey) return;
+        const selected = btn === el || btn.contains(el);
+        btn.style.borderColor = selected ? "rgba(244, 63, 94, 0.85)" : "";
+        btn.style.backgroundColor = selected ? "rgba(190, 18, 60, 0.16)" : "";
+        const dot = btn.querySelector("span.rounded-full, .dot");
+        if (dot) dot.style.backgroundColor = selected ? "#f43f5e" : "#52525b";
+      });
+      return;
+    }
+
+    if (isQuote) {
+      const card = el.closest("div, article, section");
+      selectService(activeService || (card ? card.textContent : "") || low);
+      const form = document.querySelector("#contact, #callback-form, form");
+      if (form) {
+        if (el.tagName === "A") e.preventDefault();
+        form.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  });
+})();
+  </script>
   
 </body>
 </html>
