@@ -1200,6 +1200,177 @@ document.addEventListener("click", function (e) {
   });
 })();
   </script>
+  <script>
+(function () {
+  const symptomData = [
+    {
+      keys: ["check engine"],
+      serviceHints: ["diag", "computer", "check engine"],
+      inspect: "We read your vehicle's onboard computer fault codes and check ignition coils, spark plugs, oxygen sensors, fuel trim, and vacuum lines to find the exact cause.",
+      next: "Avoid ignoring a flashing check engine light. Bring the car in or request a callback so we can run a diagnostic scan and walk you through clear repair options before any work starts."
+    },
+    {
+      keys: ["brake", "freno", "freio"],
+      serviceHints: ["brake", "freno", "freio"],
+      inspect: "We inspect brake pad thickness, rotor wear, calipers, brake lines, and brake fluid across all four wheels.",
+      next: "Have brakes checked promptly so worn pads do not damage rotors or increase stopping distance."
+    },
+    {
+      keys: ["idle", "vibration", "motor inestable", "marcha lenta"],
+      serviceHints: ["engine", "tune", "motor", "revisão"],
+      inspect: "We check spark plugs, ignition coils, air and fuel delivery, vacuum leaks, and engine or transmission mounts.",
+      next: "Request a quote with your vehicle year, make, and model so we can pinpoint the cause of the rough idle or vibration."
+    },
+    {
+      keys: ["battery", "start", "batería", "bateria", "enciende", "liga"],
+      serviceHints: ["electrical", "eléctric", "elétrica", "battery", "bater"],
+      inspect: "We test battery health, alternator charging output, starter draw, and battery cables or ground connections.",
+      next: "If a jump-start gets you going, head to 242 Park Ave or request a callback so we can test the battery and alternator."
+    },
+    {
+      keys: ["a/c", "cooling", "aire acondicionado", "ar-condicionado", "enfría", "gela"],
+      serviceHints: ["a/c", "air", "aire", "ar-condicionado", "electrical", "eléctric", "elétrica"],
+      inspect: "We check refrigerant pressure, compressor operation, cooling fans, cabin airflow, and potential leaks.",
+      next: "Request a quote so we can inspect A/C pressure and leaks instead of simply guessing or topping off gas."
+    },
+    {
+      keys: ["steering", "suspension", "dirección", "suspensión", "direção", "suspensão"],
+      serviceHints: ["suspension", "steering", "suspens", "direç", "direcc"],
+      inspect: "We inspect tie rods, ball joints, control arms, struts or shocks, wheel bearings, and tire wear.",
+      next: "Have steering and suspension inspected soon to keep handling steady and prevent uneven tire wear."
+    }
+  ];
+
+  let activeSymptom = symptomData[0];
+
+  function findSymptom(text) {
+    const low = (text || "").toLowerCase();
+    return symptomData.find((item) => item.keys.some((k) => low.includes(k))) || null;
+  }
+
+  function getDetailCard(fromEl) {
+    const scope = (fromEl && fromEl.closest("section")) || document;
+    const quoteIssueBtn = Array.from(scope.querySelectorAll("button, a")).find((el) =>
+      el.textContent.toLowerCase().includes("request quote for this issue")
+    );
+    if (quoteIssueBtn) {
+      let card = quoteIssueBtn.parentElement;
+      while (card && card !== scope) {
+        const txt = card.textContent.toLowerCase();
+        if (txt.includes("what we inspect") && txt.includes("recommended next steps")) {
+          return card;
+        }
+        card = card.parentElement;
+      }
+    }
+    return null;
+  }
+
+  function updateDetailPanel(titleText, item, fromEl) {
+    activeSymptom = item;
+
+    const titleEl = document.querySelector("#diag-detail-title");
+    const inspectEl = document.querySelector("#diag-detail-inspect");
+    const actionEl = document.querySelector("#diag-detail-action");
+    if (titleEl) titleEl.textContent = titleText;
+    if (inspectEl) inspectEl.textContent = item.inspect;
+    if (actionEl) actionEl.textContent = item.next;
+
+    const card = getDetailCard(fromEl);
+    if (!card) return;
+
+    const heading = card.querySelector("h2, h3, h4");
+    if (heading) heading.textContent = titleText;
+
+    const blocks = Array.from(card.querySelectorAll("div, p"));
+    blocks.forEach((el) => {
+      if (el.children.length > 1) return;
+      const t = el.textContent.trim().toLowerCase();
+      if (t === "what we inspect" && el.nextElementSibling) {
+        el.nextElementSibling.textContent = item.inspect;
+      } else if (t === "recommended next steps" && el.nextElementSibling) {
+        el.nextElementSibling.textContent = item.next;
+      }
+    });
+  }
+
+  function highlightSingleSymptom(clickedBtn, item) {
+    const scope = clickedBtn.closest("section") || document;
+    const candidates = Array.from(scope.querySelectorAll("button, [role='button']")).filter((btn) => {
+      const txt = btn.textContent.toLowerCase();
+      if (txt.includes("call for quote") || txt.includes("request quote")) return false;
+      return Boolean(findSymptom(txt));
+    });
+
+    candidates.forEach((btn) => {
+      const isMatch = btn === clickedBtn || btn.contains(clickedBtn);
+      btn.style.borderColor = isMatch ? "rgba(244, 63, 94, 0.9)" : "rgba(255, 255, 255, 0.08)";
+      btn.style.backgroundColor = isMatch ? "rgba(190, 18, 60, 0.18)" : "rgba(24, 24, 27, 0.7)";
+      const dot = btn.querySelector("span.rounded-full, [class*='rounded-full'], .dot");
+      if (dot) {
+        dot.style.backgroundColor = isMatch ? "#f43f5e" : "#52525b";
+      }
+    });
+
+    const firstLine = clickedBtn.textContent.trim().split("\n")[0].trim();
+    updateDetailPanel(firstLine, item, clickedBtn);
+  }
+
+  function syncDropdown(clickedEl) {
+    const select = document.querySelector("#client-service, select[name*='service'], select[id*='service'], select");
+    if (!select) return;
+
+    const cardText = (clickedEl.closest("div, article, section") || document.body).textContent;
+    const symptom = findSymptom(cardText) || activeSymptom;
+    const hints = (symptom && symptom.serviceHints) || [];
+    const options = Array.from(select.options);
+
+    const matchedOpt = options.find((opt) => {
+      const combined = (opt.value + " " + opt.text).toLowerCase();
+      return hints.some((h) => combined.includes(h));
+    });
+
+    if (matchedOpt) {
+      select.value = matchedOpt.value;
+      if (select.selectedIndex === -1) {
+        matchedOpt.selected = true;
+      }
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const el = e.target.closest("button, [role='button'], a");
+    if (!el) return;
+
+    const low = el.textContent.trim().toLowerCase();
+    const isQuoteTrigger =
+      low.includes("request quote for this issue") ||
+      low.includes("call for quote") ||
+      low.includes("request quote") ||
+      low.includes("callback") ||
+      low.includes("cotiz") ||
+      low.includes("orçamento");
+
+    if (isQuoteTrigger) {
+      syncDropdown(el);
+      const formTarget = document.querySelector("#contact, #callback-form, form");
+      if (formTarget) {
+        if (el.tagName === "A") e.preventDefault();
+        formTarget.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
+
+    const matchedSymptom = findSymptom(low);
+    if (matchedSymptom) {
+      highlightSingleSymptom(el, matchedSymptom);
+    }
+  });
+})();
+                                    </script>
+  
   
 </body>
 </html>
