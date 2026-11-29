@@ -1,1 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felito &amp; Brothers Auto Repair | 242 Park Ave, Newark, NJ 07107</title>
+  <meta name="description" content="Felito & Brothers Auto Repair at 242 Park Ave, Newark, NJ 07107. Brakes, engine diagnostics, suspension, electrical, AC & cooling. Call (973) 497-7300." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-charcoal: #0b0f17;
+      --bg-slate: #111827;
+      --bg-panel: #1e293b;
+      --accent-amber: #f59e0b;
+      --accent-copper: #ea580c;
+      color-scheme: dark;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-charcoal);
+      color: #f8fafc;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-charcoal);
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(245, 158, 11, 0.13), transparent 36%),
+        radial-gradient(circle at 12% 28%, rgba(234, 88, 12, 0.10), transparent 40%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-brand {
+      font-family: 'Caveat', cursive, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Interactive 3D pointer-tilt service cards */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms ease;
+      will-change: transform;
+    }
+
+    .tilt-card.is-tilting {
+      transition: transform 60ms linear, border-color 180ms ease, box-shadow 220ms ease;
+    }
+
+    .tilt-sheen {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0.95;
+      transition: background 120ms ease;
+    }
+
+    /* Responsive 3D repair bay canvas */
+    #bayCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #bayCanvas.is-dragging {
+      cursor: grabbing;
+    }
+
+    @media (min-width: 640px) {
+      #bayCanvas {
+        height: 440px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .tilt-card {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. Top Utility Bar -->
+  <div class="bg-[#111827] border-b border-[#1e293b] text-[#cbd5e1] px-4 py-2 text-xs">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span data-i18n="utilityLeft" class="font-medium text-[#e2e8f0]">
+        Felito &amp; Brothers Auto Repair &bull; 242 Park Ave, Newark, NJ 07107
+      </span>
+      <a href="tel:9734977300" data-i18n="utilityRight" class="font-bold text-[#f59e0b] hover:underline">
+        Open Mon&ndash;Sat &bull; Call (973) 497-7300
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-b border-[#1e293b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <!-- Custom inline SVG emblem -->
+        <span class="w-10 h-10 rounded-xl bg-[#111827] border border-[#1e293b] text-[#f59e0b] flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3.5" stroke="#ea580c" />
+            <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <span class="font-brand block font-bold text-2xl sm:text-[30px] text-white leading-none">
+            Felito &amp; Brothers Auto Repair
+          </span>
+          <span class="block text-[11px] font-medium text-[#94a3b8] mt-0.5 truncate">
+            242 Park Ave, Newark, NJ 07107
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- EN / ES / PT Language Switcher -->
+        <div id="langSwitcher" role="group" aria-label="Language switcher" class="inline-flex items-center rounded-xl bg-[#111827] border border-[#1e293b] p-1">
+          <button type="button" data-lang="en" aria-pressed="true" class="lang-btn rounded-lg px-2.5 py-1 text-xs font-bold bg-[#f59e0b] text-[#0b0f17] transition-colors cursor-pointer">
+            EN
+          </button>
+          <button type="button" data-lang="es" aria-pressed="false" class="lang-btn rounded-lg px-2.5 py-1 text-xs font-semibold text-[#cbd5e1] hover:text-white transition-colors cursor-pointer">
+            ES
+          </button>
+          <button type="button" data-lang="pt" aria-pressed="false" class="lang-btn rounded-lg px-2.5 py-1 text-xs font-semibold text-[#cbd5e1] hover:text-white transition-colors cursor-pointer">
+            PT
+          </button>
+        </div>
+
+        <a
+          href="tel:9734977300"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#f59e0b] hover:brightness-110 text-[#0b0f17] font-bold text-xs sm:text-sm px-3.5 py-2 transition-all shadow-md"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span data-i18n="headerCallPrefix">Call</span>
+          <span>(973) 497-7300</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- 3. Hero & Synced Symptom Checker -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-9 sm:pt-12 sm:pb-11">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+        <div class="lg:col-span-7">
+          <p data-i18n="heroKicker" class="text-xs font-bold uppercase tracking-widest text-[#f59e0b] mb-2">
+            FELITO &amp; BROTHERS AUTO REPAIR &bull; 242 PARK AVE, NEWARK, NJ 07107
+          </p>
+
+          <h1 data-i18n="heroHeadline" class="font-brand text-5xl sm:text-6xl font-bold text-white leading-[1.02] mb-4">
+            Reliable Auto Repair in Newark, NJ
+          </h1>
+
+          <p data-i18n="heroDesc" class="text-sm sm:text-base text-[#cbd5e1] leading-relaxed max-w-xl mb-6">
+            Full-service mechanical repair at 242 Park Ave, Newark, NJ 07107. From brakes &amp; rotors and computer engine diagnostics to suspension &amp; underbody work, battery &amp; charging, and AC &amp; cooling&mdash;call for honest estimates and fast turnaround.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="tel:9734977300"
+              data-i18n="heroCallBtn"
+              class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#ea580c] to-[#f59e0b] hover:brightness-110 text-[#0b0f17] font-bold text-sm px-5 py-3 transition-all shadow-lg"
+            >
+              Call (973) 497-7300
+            </a>
+            <a
+              href="https://maps.google.com/?q=242+Park+Ave+Newark+NJ+07107"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="heroDirectionsBtn"
+              class="inline-flex items-center justify-center rounded-xl bg-[#111827] hover:bg-[#1e293b] text-white font-semibold text-sm px-5 py-3 border border-[#1e293b] transition-colors"
+            >
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Synced Symptom Checker Card -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#111827] border border-[#1e293b] p-5 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 data-i18n="symptomTitle" class="text-xs font-bold uppercase tracking-wider text-[#f59e0b]">
+              SYMPTOM CHECKER
+            </h2>
+            <span data-i18n="symptomSyncLabel" class="text-[11px] font-medium text-[#94a3b8]">
+              Syncs 3D lift &amp; callback form
+            </span>
+          </div>
+
+          <div id="symptomRow" class="flex flex-wrap gap-2 mb-4" role="group" aria-label="Vehicle symptoms"></div>
+
+          <div aria-live="polite" class="rounded-xl bg-[#0b0f17] border border-[#1e293b] p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="symptomRecTitle" class="text-xs sm:text-sm font-bold text-[#f59e0b]">
+                Recommended: Brakes &amp; Rotors
+              </span>
+              <span id="symptomZoneBadge" class="rounded-md bg-[#1e293b] px-2 py-0.5 text-[11px] font-semibold text-[#fbbf24]">
+                Front Wheel &amp; Brakes
+              </span>
+            </div>
+            <p id="symptomRecDesc" class="text-xs text-[#cbd5e1] mt-1.5 leading-relaxed">
+              Brake pad, vented rotor, and caliper inspection plus replacement for safe stopping and quiet braking.
+            </p>
+            <div class="mt-3 pt-3 border-t border-[#1e293b] flex items-center justify-between gap-2">
+              <button
+                type="button"
+                id="jumpCallbackBtn"
+                data-i18n="goToCallback"
+                class="text-xs font-bold text-white hover:text-[#f59e0b] underline cursor-pointer"
+              >
+                Request Callback Quote
+              </button>
+              <a
+                href="tel:9734977300"
+                data-i18n="callShopBtn"
+                class="rounded-lg bg-[#ea580c] hover:bg-[#f59e0b] text-white hover:text-[#0b0f17] font-bold text-xs px-3 py-1.5 transition-colors"
+              >
+                Call Shop
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive 3D Car & Two-Post Hydraulic Lift Bay -->
+    <section id="baySection" aria-labelledby="bayHeading" class="max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-11 border-t border-[#1e293b]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
+        <div>
+          <p data-i18n="bayKicker" class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">
+            Interactive 360&deg; Inspection Bay
+          </p>
+          <h2 id="bayHeading" data-i18n="bayTitle" class="font-brand text-4xl sm:text-5xl font-bold text-white leading-none mt-1">
+            3D Vehicle &amp; Two-Post Hydraulic Lift
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="modeOrbitBtn"
+            aria-pressed="true"
+            data-i18n="modeOrbit"
+            class="rounded-xl bg-[#f59e0b] text-[#0b0f17] font-bold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+          >
+            Orbit Mode
+          </button>
+          <button
+            type="button"
+            id="modeInspectBtn"
+            aria-pressed="false"
+            data-i18n="modeInspect"
+            class="rounded-xl bg-[#111827] hover:bg-[#1e293b] text-white border border-[#1e293b] font-semibold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+          >
+            Inspect Mode
+          </button>
+          <button
+            type="button"
+            id="spinToggleBtn"
+            aria-pressed="false"
+            data-i18n="spinOff"
+            class="rounded-xl bg-[#111827] hover:bg-[#1e293b] text-white border border-[#1e293b] font-semibold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+          >
+            Auto-Spin: Off
+          </button>
+          <button
+            type="button"
+            id="resetViewBtn"
+            data-i18n="resetView"
+            class="rounded-xl bg-[#ea580c] hover:bg-[#f59e0b] text-white hover:text-[#0b0f17] font-bold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+          >
+            Reset View
+          </button>
+        </div>
+      </div>
+
+      <!-- System Layer Filter Pills -->
+      <div id="layerFilterRow" class="flex flex-wrap items-center gap-2 mb-4" role="group" aria-label="System layer filters"></div>
+
+      <!-- 3D Canvas & Active Zone Inspection Strip -->
+      <div class="rounded-2xl bg-[#111827] border border-[#1e293b] p-3 sm:p-5 shadow-xl">
+        <div class="relative rounded-xl overflow-hidden border border-[#1e293b] bg-[#080c14]">
+          <canvas
+            id="bayCanvas"
+            aria-label="360-degree rotatable 3D shaded sedan on a two-post hydraulic lift with five inspection zones"
+          ></canvas>
+          <div class="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#0b0f17]/85 border border-[#1e293b] px-2.5 py-1 text-[11px] font-medium text-[#cbd5e1]">
+            <span data-i18n="canvasHint">Drag to rotate 360&deg; &bull; Tap any glowing pin to inspect</span>
+          </div>
+        </div>
+
+        <!-- Active Zone Inspection Strip directly below canvas -->
+        <div id="activeZoneStrip" class="mt-4 pt-4 border-t border-[#1e293b]">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="activeZoneTitle" class="text-sm font-bold text-[#f59e0b]">
+                  Front Wheel &amp; Brakes
+                </span>
+                <span class="text-xs text-[#64748b]">&bull;</span>
+                <span id="activeZoneService" class="text-xs font-bold text-white">
+                  Recommended: Brakes &amp; Rotors
+                </span>
+              </div>
+              <p id="activeZoneDesc" class="text-xs text-[#cbd5e1] mt-1">
+                Brake pad, vented rotor, and caliper inspection plus replacement for safe stopping and quiet braking.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                id="useZoneCallbackBtn"
+                data-i18n="useInCallback"
+                class="rounded-xl bg-[#1e293b] hover:bg-[#283548] text-white font-semibold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+              >
+                Use in Callback Form
+              </button>
+              <a
+                href="tel:9734977300"
+                class="rounded-xl bg-gradient-to-r from-[#ea580c] to-[#f59e0b] hover:brightness-110 text-[#0b0f17] font-bold text-xs px-3.5 py-2 transition-all"
+              >
+                <span data-i18n="stripCallPrefix">Call</span> (973) 497-7300
+              </a>
+            </div>
+          </div>
+
+          <div id="pinQuickRow" class="flex flex-wrap gap-2" role="group" aria-label="Quick inspection zone selector"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Services Grid with 3D Pointer-Tilt Cards -->
+    <section id="servicesSection" aria-labelledby="servicesHeading" class="max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-11 border-t border-[#1e293b]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <p data-i18n="servicesKicker" class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">
+            Complete Mechanical Service
+          </p>
+          <h2 id="servicesHeading" data-i18n="servicesTitle" class="font-brand text-4xl sm:text-5xl font-bold text-white leading-none mt-1">
+            Auto Repair Services
+          </h2>
+        </div>
+        <p data-i18n="servicesHint" class="text-xs sm:text-sm text-[#94a3b8]">
+          Click any service card to highlight it on the 3D lift and pre-fill your callback request
+        </p>
+      </div>
+
+      <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- 6A. Callback & Quote Helper -->
+      <div id="callbackSection" class="mt-9 rounded-2xl bg-[#111827] border border-[#1e293b] p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#1e293b]">
+          <div>
+            <p data-i18n="cbKicker" class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">
+              Callback &amp; Quote Helper
+            </p>
+            <h3 data-i18n="cbTitle" class="text-lg sm:text-xl font-bold text-white mt-0.5">
+              Request a Callback or Phone Estimate
+            </h3>
+          </div>
+          <span id="cbSelectedBadge" class="inline-flex items-center self-start sm:self-auto rounded-lg bg-[#1e293b] px-3 py-1 text-xs font-bold text-[#f59e0b]">
+            Brakes &amp; Rotors
+          </span>
+        </div>
+
+        <form id="callbackForm" novalidate class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-4">
+            <label for="cbName" data-i18n="cbNameLabel" class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">
+              Your Name
+            </label>
+            <input
+              id="cbName"
+              type="text"
+              placeholder="e.g. Carlos Mendez"
+              class="w-full rounded-xl bg-[#0b0f17] border border-[#1e293b] focus:border-[#f59e0b] focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-[#64748b]"
+            />
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="cbPhone" data-i18n="cbPhoneLabel" class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">
+              Phone Number *
+            </label>
+            <input
+              id="cbPhone"
+              type="tel"
+              required
+              placeholder="e.g. (973) 555-0192"
+              class="w-full rounded-xl bg-[#0b0f17] border border-[#1e293b] focus:border-[#f59e0b] focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-[#64748b]"
+            />
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="cbServiceSelect" data-i18n="cbServiceLabel" class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">
+              Service / Issue
+            </label>
+            <select
+              id="cbServiceSelect"
+              class="w-full rounded-xl bg-[#0b0f17] border border-[#1e293b] focus:border-[#f59e0b] focus:outline-none px-3.5 py-2.5 text-sm text-white"
+            ></select>
+          </div>
+
+          <div class="md:col-span-12">
+            <label for="cbNotes" data-i18n="cbNotesLabel" class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">
+              Vehicle &amp; Symptom Notes
+            </label>
+            <textarea
+              id="cbNotes"
+              rows="2"
+              class="w-full rounded-xl bg-[#0b0f17] border border-[#1e293b] focus:border-[#f59e0b] focus:outline-none px-3.5 py-2.5 text-sm text-[#f8fafc] placeholder-[#64748b]"
+            ></textarea>
+          </div>
+
+          <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="submit"
+                data-i18n="cbSubmitBtn"
+                >Get Callback &amp; Quote</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="locationSection" class="mb-20 scroll-mt-24">
+        <div class="rounded-3xl bg-slate-900/90 border border-slate-800 overflow-hidden shadow-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span data-i18n="locBadge">Newark Shop Location</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3" data-i18n="locTitle">Visit Felito &amp; Brothers</h2>
+                <p class="text-sm text-slate-300 leading-relaxed mb-6" data-i18n="locSub">
+                  Pull straight in on Park Ave in Newark for diagnostics, brake and suspension work, oil changes, and same-day estimates.
+                </p>
+
+                <div class="space-y-4 text-sm">
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                      <i class="fa-solid fa-map-pin"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold uppercase tracking-wider text-slate-400" data-i18n="locAddrLabel">Address</div>
+                      <div class="text-white font-medium">242 Park Ave, Newark, NJ 07107</div>
+                      <a href="https://maps.google.com/?q=242+Park+Ave,+Newark,+NJ+07107" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 mt-1">
+                        <span data-i18n="locDirections">Open in Google Maps</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                      <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold uppercase tracking-wider text-slate-400" data-i18n="locPhoneLabel">Shop Phone</div>
+                      <a href="tel:9734977300" class="text-white font-semibold hover:text-amber-300 transition">(973) 497-7300</a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                      <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="w-full">
+                      <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="locHoursLabel">Hours</div>
+                      <div class="space-y-1 text-xs sm:text-sm text-slate-200">
+                        <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-1">
+                          <span class="text-slate-400" data-i18n="hoursMonFri">Mon – Fri</span>
+                          <span class="font-medium text-white">8:00 AM – 6:00 PM</span>
+                        </div>
+                        <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-1">
+                          <span class="text-slate-400" data-i18n="hoursSat">Saturday</span>
+                          <span class="font-medium text-white">8:00 AM – 4:00 PM</span>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                          <span class="text-slate-400" data-i18n="hoursSun">Sunday</span>
+                          <span class="font-medium text-amber-400" data-i18n="hoursClosed">Closed</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-400" data-i18n="locLangNote">English • Español • Português</span>
+                <a href="tel:9734977300" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm transition inline-flex items-center gap-2">
+                  <i class="fa-solid fa-phone-volume"></i>
+                  <span data-i18n="callNowBtn">Call Shop</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 min-h-[300px] sm:min-h-[360px] bg-slate-950 border-t lg:border-t-0 lg:border-l border-slate-800">
+              <iframe
+                title="Felito and Brothers Auto Repair map at 242 Park Ave Newark NJ"
+                src="https://maps.google.com/maps?q=242+Park+Ave,+Newark,+NJ+07107&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full min-h-[300px] sm:min-h-[360px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-800/90 bg-slate-950/95">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="flex items-center gap-2.5">
+          <span class="font-handwriting text-xl text-amber-400">Felito &amp; Brothers</span>
+          <span>•</span>
+          <span>242 Park Ave, Newark, NJ 07107</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="tel:9734977300" class="hover:text-white transition">(973) 497-7300</a>
+          <span>•</span>
+          <span data-i18n="footerRights">Auto Repair &amp; Diagnostics</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        brandSub: "Newark Auto Repair",
+        langLabel: "Language",
+        heroBadge: "242 Park Ave, Newark, NJ • Same-Day Diagnostics",
+        heroTitlePart1: "Honest Repairs That Keep Your",
+        heroTitleAccent: "Daily Drive",
+        heroTitlePart2: "Moving.",
+        heroSub: "Select a symptom or click an inspection zone on the 3D lift bay to see what Felito & Brothers checks and fixes first.",
+        heroCtaPrimary: "Book Callback",
+        heroCtaSecondary: "Explore 3D Bay",
+        statLiftTitle: "360° Lift Bay",
+        statLiftSub: "5 inspection zones",
+        statLangTitle: "Bilingual & PT",
+        statLangSub: "EN • ES • PT service",
+        statHoursTitle: "Mon–Sat Shop",
+        statHoursSub: "242 Park Ave, Newark",
+        symptomHeading: "What is your vehicle doing right now?",
+        symptomSub: "Tap any symptom to highlight the matching 3D inspection point and recommended service.",
+        clearSymptomBtn: "Reset filter",
+        bayBadge: "Interactive 3D Lift Bay",
+        bayTitle: "360° Sedan & Two-Post Lift",
+        bayHint: "Drag horizontally to rotate 360° • Click any pin to inspect",
+        modeOrbit: "Orbit",
+        modeInspect: "Inspect",
+        spinOn: "Auto-Spin: On",
+        spinOff: "Auto-Spin: Off",
+        layerAll: "All Zones",
+        layerUnderbody: "Underbody & Lift",
+        layerEngine: "Engine & Front",
+        layerCabin: "Brakes & Wheels",
+        selectedZoneLabel: "Active Inspection Zone",
+        recommendedServiceLabel: "Recommended Service",
+        inspectPinCta: "Request Quote for This Zone",
+        quickPinsLabel: "Jump to Inspection Point",
+        servicesHeading: "Core Repair & Maintenance Services",
+        servicesSub: "Hover or tap cards for 3D tilt depth; select a service to pre-fill your callback request.",
+        selectServiceBtn: "Select for Callback",
+        reviewsBadge: "Trusted in Newark",
+        reviewsHeading: "Trusted by Newark Drivers",
+        reviewsSub: "Rated 4.2 ★ across 196+ Google reviews for straightforward diagnostics, hands-on experience, and fair shop pricing.",
+        reviewsCountText: "196+ Google Reviews • 242 Park Ave",
+        reviewsExpText: "Years of hands-on Newark auto repair",
+        reviewsCard1Title: "Straightforward Diagnostics",
+        reviewsCard1Body: "Drivers highlight clear explanations of what needs immediate attention versus what can wait, without pushy upsells.",
+        reviewsCard1Tag: "Honest Shop Talk",
+        reviewsCard2Title: "Experienced Hands-On Crew",
+        reviewsCard2Body: "Seasoned mechanics handling daily commuters, brakes, suspension, oil service, and electrical or check-engine issues.",
+        reviewsCard2Tag: "Proven Experience",
+        reviewsCard3Title: "Fair Local Pricing & Help",
+        reviewsCard3Body: "Repeat local customers value practical solutions, fair estimates, and helpful service in English, Spanish, and Portuguese.",
+        reviewsCard3Tag: "Driver-First Care",
+        cbBadge: "Fast Shop Callback",
+        cbTitle: "Request a Callback or Estimate",
+        cbSub: "Leave your name, phone number, and vehicle info. Our Newark team follows up quickly during shop hours.",
+        cbNameLabel: "Your Name",
+        cbNamePh: "Carlos Mendez",
+        cbPhoneLabel: "Phone Number",
+        cbPhonePh: "(973) 555-0194",
+        cbLangLabel: "Preferred Language",
+        cbVehicleLabel: "Vehicle (Year, Make, Model)",
+        cbVehiclePh: "2018 Honda Civic",
+        cbServiceLabel: "Service or Issue",
+        cbNotesLabel: "Extra Notes (Optional)",
+        cbNotesPh: "Grinding noise when braking, check engine light on...",
+        cbSubmitBtn: "Get Callback & Quote",
+        cbSuccessTitle: "Callback Request Ready",
+        cbSuccessBody: "We've logged your details for 242 Park Ave. For urgent same-day help, call (973) 497-7300 directly.",
+        locBadge: "Newark Shop Location",
+        locTitle: "Visit Felito & Brothers",
+        locSub: "Pull straight in on Park Ave in Newark for diagnostics, brake and suspension work, oil changes, and same-day estimates.",
+        locAddrLabel: "Address",
+        locDirections: "Open in Google Maps",
+        locPhoneLabel: "Shop Phone",
+        locHoursLabel: "Hours",
+        hoursMonFri: "Mon – Fri",
+        hoursSat: "Saturday",
+        hoursSun: "Sunday",
+        hoursClosed: "Closed",
+        locLangNote: "English • Español • Português",
+        callNowBtn: "Call Shop",
+        footerRights: "Auto Repair & Diagnostics",
+        zones: {
+          front_engine: {
+            name: "Front Engine & Cooling Bay",
+            service: "Engine Diagnostics & Fluid Service",
+            desc: "Check-engine scanning, belts, hoses, battery/alternator checks, and oil/coolant service under the hood."
+          },
+          front_brakes: {
+            name: "Front Brake & Hub Assembly",
+            service: "Front Brake Pads, Rotors & Bearings",
+            desc: "Inspection of brake pad thickness, rotor wear, calipers, and wheel bearings for quiet, confident stopping."
+          },
+          undercarriage: {
+            name: "Suspension, Exhaust & Lift Span",
+            service: "Suspension, Struts & Exhaust Repair",
+            desc: "Evaluates control arms, struts, tie rods, exhaust hangers, and underbody leaks while raised on the two-post lift."
+          },
+          rear_axle: {
+            name: "Rear Suspension & Brake Line",
+            service: "Rear Brakes, Shocks & Alignment Check",
+            desc: "Checks rear brake hardware, shocks/springs, and tire wear patterns caused by misalignment."
+          },
+          cabin_electrical: {
+            name: "Cabin Controls, AC & Electrical",
+            service: "A/C Service, Lighting & Electrical",
+            desc: "Addresses cabin airflow/AC cooling, dashboard warning lights, window/switch faults, and battery draw."
+          }
+        },
+        symptoms: [
+          { id: "squeal", label: "Squealing or grinding brakes", zone: "front_brakes", service: "Brake Pads & Rotors" },
+          { id: "cel", label: "Check engine light or rough idle", zone: "front_engine", service: "Check Engine Diagnostics" },
+          { id: "clunk", label: "Clunking or pulling over bumps", zone: "undercarriage", service: "Suspension & Steering" },
+          { id: "oil_due", label: "Oil change or fluid leak", zone: "front_engine", service: "Full Synthetic Oil Change" },
+          { id: "no_ac", label: "Weak AC or electrical glitch", zone: "cabin_electrical", service: "A/C & Electrical Repair" },
+          { id: "rear_thud", label: "Rear bounce or uneven tire wear", zone: "rear_axle", service: "Shocks, Struts & Tires" }
+        ],
+        services: [
+          {
+            id: "diagnostics",
+            title: "Check Engine & Diagnostics",
+            priceFrom: "From $65",
+            tag: "Most Requested",
+            desc: "Computer code scan, live sensor testing, and clear root-cause explanation before any repair starts."
+          },
+          {
+            id: "brakes",
+            title: "Brake Pads, Rotors & Hydraulics",
+            priceFrom: "From $189",
+            tag: "Safety Priority",
+            desc: "Quality pads, resurfaced or new rotors, caliper slide service, and brake fluid inspection."
+          },
+          {
+            id: "oil",
+            title: "Oil Change & Multi-Point Check",
+            priceFrom: "From $59",
+            tag: "Routine Care",
+            desc: "Fresh oil and filter plus visual checks of tires, belts, wiper blades, and essential fluids."
+          },
+          {
+            id: "suspension",
+            title: "Suspension, Struts & Control Arms",
+            priceFrom: "From $145",
+            tag: "Ride & Handling",
+            desc: "Fixes worn struts, shocks, ball joints, and bushings to restore tight steering on Newark streets."
+          },
+          {
+            id: "ac_elec",
+            title: "A/C, Battery & Electrical Repair",
+            priceFrom: "From $85",
+            tag: "Year-Round Comfort",
+            desc: "Diagnoses weak charging systems, starters, fuses, lighting faults, and cabin climate issues."
+          },
+          {
+            id: "exhaust_tires",
+            title: "Exhaust, Shocks & Tire Care",
+            priceFrom: "From $75",
+            tag: "Under-Lift Service",
+            desc: "Repairs exhaust leaks, mounts, rear suspension components, and rotation/pressure checks."
+          }
+        ]
+      },
+      es: {
+        brandSub: "Taller Mecánico en Newark",
+        langLabel: "Idioma",
+        heroBadge: "242 Park Ave, Newark, NJ • Diagnóstico el Mismo Día",
+        heroTitlePart1: "Reparaciones Honestas Para Tu",
+        heroTitleAccent: "Uso Diario",
+        heroTitlePart2: "Sin Parar.",
+        heroSub: "Elige un síntoma o toca un punto de inspección en el elevador 3D para ver qué revisa y repara Felito & Brothers.",
+        heroCtaPrimary: "Pedir Llamada",
+        heroCtaSecondary: "Ver Bahía 3D",
+        statLiftTitle: "Elevador 360°",
+        statLiftSub: "5 zonas de revisión",
+        statLangTitle: "Bilingüe y PT",
+        statLangSub: "Atención EN • ES • PT",
+        statHoursTitle: "Lun–Sáb Abierto",
+        statHoursSub: "242 Park Ave, Newark",
+        symptomHeading: "¿Qué hace tu vehículo en este momento?",
+        symptomSub: "Toca un síntoma para resaltar el punto 3D correspondiente y el servicio recomendado.",
+        clearSymptomBtn: "Limpiar filtro",
+        bayBadge: "Bahía de Elevación 3D",
+        bayTitle: "Sedán 360° y Elevador de Dos Postes",
+        bayHint: "Arrastra horizontalmente para girar 360° • Toca un punto para inspeccionar",
+        modeOrbit: "Girar",
+        modeInspect: "Inspección",
+        spinOn: "Auto-Giro: Activo",
+        spinOff: "Auto-Giro: Pausa",
+        layerAll: "Todas las Zonas",
+        layerUnderbody: "Chasis y Elevador",
+        layerEngine: "Motor y Frente",
+        layerCabin: "Frenos y Ruedas",
+        selectedZoneLabel: "Zona de Inspección Activa",
+        recommendedServiceLabel: "Servicio Recomendado",
+        inspectPinCta: "Cotizar Esta Zona",
+        quickPinsLabel: "Ir a Punto de Inspección",
+        servicesHeading: "Servicios Principales de Taller",
+        servicesSub: "Pasa o toca las tarjetas para efecto 3D; elige un servicio para llenar tu solicitud de llamada.",
+        selectServiceBtn: "Elegir para Llamada",
+        reviewsBadge: "Confianza en Newark",
+        reviewsHeading: "Respaldado por Conductores de Newark",
+        reviewsSub: "Calificación de 4.2 ★ en más de 196 reseñas de Google por diagnósticos claros, experiencia real y precios justos.",
+        reviewsCountText: "196+ Reseñas en Google • 242 Park Ave",
+        reviewsExpText: "Años de experiencia práctica en Newark",
+        reviewsCard1Title: "Diagnósticos Claros y Directos",
+        reviewsCard1Body: "Los clientes destacan explicaciones sencillas sobre qué requiere atención inmediata y qué puede esperar, sin presiones.",
+        reviewsCard1Tag: "Trato Honesto",
+        reviewsCard2Title: "Equipo con Experiencia Real",
+        reviewsCard2Body: "Mecánicos con oficio resolviendo autos de uso diario, frenos, suspensión, cambios de aceite y fallas eléctricas.",
+        reviewsCard2Tag: "Experiencia Probada",
+        reviewsCard3Title: "Precios Justos y Buena Ayuda",
+        reviewsCard3Body: "Conductores locales regresan por soluciones prácticas, presupuestos razonables y atención en inglés, español y portugués.",
+        reviewsCard3Tag: "Enfoque en el Cliente",
+        cbBadge: "Llamada Rápida del Taller",
+        cbTitle: "Solicita una Llamada o Presupuesto",
+        cbSub: "Deja tu nombre, teléfono y datos del auto. Nuestro equipo en Newark te contacta en horario de taller.",
+        cbNameLabel: "Tu Nombre",
+        cbNamePh: "Carlos Méndez",
+        cbPhoneLabel: "Teléfono",
+        cbPhonePh: "(973) 555-0194",
+        cbLangLabel: "Idioma Preferido",
+        cbVehicleLabel: "Vehículo (Año, Marca, Modelo)",
+        cbVehiclePh: "2018 Honda Civic",
+        cbServiceLabel: "Servicio o Problema",
+        cbNotesLabel: "Notas Adicionales (Opcional)",
+        cbNotesPh: "Ruido al frenar, luz de check engine encendida...",
+        cbSubmitBtn: "Solicitar Llamada y Cotización",
+        cbSuccessTitle: "Solicitud Lista para Enviar",
+        cbSuccessBody: "Registramos tus datos para 242 Park Ave. Si necesitas ayuda urgente hoy, llama al (973) 497-7300.",
+        locBadge: "Ubicación del Taller en Newark",
+        locTitle: "Visita a Felito & Brothers",
+        locSub: "Llega directo a Park Ave en Newark para diagnósticos, frenos, suspensión, cambios de aceite y presupuestos al instante.",
+        locAddrLabel: "Dirección",
+        locDirections: "Abrir en Google Maps",
+        locPhoneLabel: "Teléfono del Taller",
+        locHoursLabel: "Horario",
+        hoursMonFri: "Lun – Vie",
+        hoursSat: "Sábado",
+        hoursSun: "Domingo",
+        hoursClosed: "Cerrado",
+        locLangNote: "English • Español • Português",
+        callNowBtn: "Llamar al Taller",
+        footerRights: "Reparación Automotriz y Diagnóstico",
+        zones: {
+          front_engine: {
+            name: "Motor Delantero y Enfriamiento",
+            service: "Diagnóstico de Motor y Fluidos",
+            desc: "Escaneo de check engine, bandas, mangueras, revisión de batería/alternador y cambio de aceite o refrigerante."
+          },
+          front_engine: {
+            name: "Front Engine & Cooling Bay",
+            service: "Engine Diagnostics & Fluid Service",
+            desc: "Check-engine scanning, belts, hoses, battery/alternator checks, and oil/coolant service under the hood."
+          },
+          front_brakes: {
+            name: "Front Brake & Hub Assembly",
+            service: "Front Brake Pads, Rotors & Bearings",
+            desc: "Inspection of brake pad thickness, rotor wear, calipers, and wheel bearings for quiet, confident stopping."
+          },
+          undercarriage: {
+            name: "Suspension, Exhaust & Lift Span",
+            service: "Suspension, Struts & Exhaust Repair",
+            desc: "Evaluates control arms, struts, tie rods, exhaust hangers, and underbody leaks while raised on the two-post lift."
+          },
+          rear_axle: {
+            name: "Rear Suspension & Brake Line",
+            service: "Rear Brakes, Shocks & Alignment Check",
+            desc: "Checks rear brake hardware, shocks/springs, and tire wear patterns caused by misalignment."
+          },
+          cabin_electrical: {
+            name: "Cabin Controls, AC & Electrical",
+            service: "A/C Service, Lighting & Electrical",
+            desc: "Addresses cabin airflow/AC cooling, dashboard warning lights, window/switch faults, and battery draw."
+          }
+        },
+        symptoms: [
+          { id: "squeal", label: "Squealing or grinding brakes", zone: "front_brakes", service: "Brake Pads & Rotors" },
+          { id: "cel", label: "Check engine light or rough idle", zone: "front_engine", service: "Check Engine Diagnostics" },
+          { id: "clunk", label: "Clunking or pulling over bumps", zone: "undercarriage", service: "Suspension & Steering" },
+          { id: "oil_due", label: "Oil change or fluid leak", zone: "front_engine", service: "Full Synthetic Oil Change" },
+          { id: "no_ac", label: "Weak AC or electrical glitch", zone: "cabin_electrical", service: "A/C & Electrical Repair" },
+          { id: "rear_thud", label: "Rear bounce or uneven tire wear", zone: "rear_axle", service: "Shocks, Struts & Tires" }
+        ],
+        services: [
+          {
+            id: "diagnostics",
+            title: "Check Engine & Diagnostics",
+            priceFrom: "From $65",
+            tag: "Most Requested",
+            desc: "Computer code scan, live sensor testing, and clear root-cause explanation before any repair starts."
+          },
+          {
+            id: "brakes",
+            title: "Brake Pads, Rotors & Hydraulics",
+            priceFrom: "From $189",
+            tag: "Safety Priority",
+            desc: "Quality pads, resurfaced or new rotors, caliper slide service, and brake fluid inspection."
+          },
+          {
+            id: "oil",
+            title: "Oil Change & Multi-Point Check",
+            priceFrom: "From $59",
+            tag: "Routine Care",
+            desc: "Fresh oil and filter plus visual checks of tires, belts, wiper blades, and essential fluids."
+          },
+          {
+            id: "suspension",
+            title: "Suspension, Struts & Control Arms",
+            priceFrom: "From $145",
+            tag: "Ride & Handling",
+            desc: "Fixes worn struts, shocks, ball joints, and bushings to restore tight steering on Newark streets."
+          },
+          {
+            id: "ac_elec",
+            title: "A/C, Battery & Electrical Repair",
+            priceFrom: "From $85",
+            tag: "Year-Round Comfort",
+            desc: "Diagnoses weak charging systems, starters, fuses, lighting faults, and cabin climate issues."
+          },
+          {
+            id: "exhaust_tires",
+            title: "Exhaust, Shocks & Tire Care",
+            priceFrom: "From $75",
+            tag: "Under-Lift Service",
+            desc: "Repairs exhaust leaks, mounts, rear suspension components, and rotation/pressure checks."
+          }
+        ]
+      },
+      es: {
+        brandSub: "Taller Mecánico en Newark",
+        langLabel: "Idioma",
+        heroBadge: "242 Park Ave, Newark, NJ • Diagnóstico el Mismo Día",
+        heroTitlePart1: "Reparaciones Honestas Para Tu",
+        heroTitleAccent: "Uso Diario",
+        heroTitlePart2: "Sin Parar.",
+        heroSub: "Elige un síntoma o toca un punto de inspección en el elevador 3D para ver qué revisa y repara Felito & Brothers.",
+        heroCtaPrimary: "Pedir Llamada",
+        heroCtaSecondary: "Ver Bahía 3D",
+        statLiftTitle: "Elevador 360°",
+        statLiftSub: "5 zonas de revisión",
+        statLangTitle: "Bilingüe y PT",
+        statLangSub: "Atención EN • ES • PT",
+        statHoursTitle: "Lun–Sáb Abierto",
+        statHoursSub: "242 Park Ave, Newark",
+        symptomHeading: "¿Qué hace tu vehículo en este momento?",
+        symptomSub: "Toca un síntoma para resaltar el punto 3D correspondiente y el servicio recomendado.",
+        clearSymptomBtn: "Limpiar filtro",
+        bayBadge: "Bahía de Elevación 3D",
+        bayTitle: "Sedán 360° y Elevador de Dos Postes",
+        bayHint: "Arrastra horizontalmente para girar 360° • Toca un punto para inspeccionar",
+        modeOrbit: "Girar",
+        modeInspect: "Inspección",
+        spinOn: "Auto-Giro: Activo",
+        spinOff: "Auto-Giro: Pausa",
+        layerAll: "Todas las Zonas",
+        layerUnderbody: "Chasis y Elevador",
+        layerEngine: "Motor y Frente",
+        layerCabin: "Frenos y Ruedas",
+        selectedZoneLabel: "Zona de Inspección Activa",
+        recommendedServiceLabel: "Servicio Recomendado",
+        inspectPinCta: "Cotizar Esta Zona",
+        quickPinsLabel: "Ir a Punto de Inspección",
+        servicesHeading: "Servicios Principales de Taller",
+        servicesSub: "Pasa o toca las tarjetas para efecto 3D; elige un servicio para llenar tu solicitud de llamada.",
+        selectServiceBtn: "Elegir para Llamada",
+        reviewsBadge: "Confianza en Newark",
+        reviewsHeading: "Respaldado por Conductores de Newark",
+        reviewsSub: "Calificación de 4.2 ★ en más de 196 reseñas de Google por diagnósticos claros, experiencia real y precios justos.",
+        reviewsCountText: "196+ Reseñas en Google • 242 Park Ave",
+        reviewsExpText: "Años de experiencia práctica en Newark",
+        reviewsCard1Title: "Diagnósticos Claros y Directos",
+        reviewsCard1Body: "Los clientes destacan explicaciones sencillas sobre qué requiere atención inmediata y qué puede esperar, sin presiones.",
+        reviewsCard1Tag: "Trato Honesto",
+        reviewsCard2Title: "Equipo con Experiencia Real",
+        reviewsCard2Body: "Mecánicos con oficio resolviendo autos de uso diario, frenos, suspensión, cambios de aceite y fallas eléctricas.",
+        reviewsCard2Tag: "Experiencia Probada",
+        reviewsCard3Title: "Precios Justos y Buena Ayuda",
+        reviewsCard3Body: "Conductores locales regresan por soluciones prácticas, presupuestos razonables y atención en inglés, español y portugués.",
+        reviewsCard3Tag: "Enfoque en el Cliente",
+        cbBadge: "Llamada Rápida del Taller",
+        cbTitle: "Solicita una Llamada o Presupuesto",
+        cbSub: "Deja tu nombre, teléfono y datos del auto. Nuestro equipo en Newark te contacta en horario de taller.",
+        cbNameLabel: "Tu Nombre",
+        cbNamePh: "Carlos Méndez",
+        cbPhoneLabel: "Teléfono",
+        cbPhonePh: "(973) 555-0194",
+        cbLangLabel: "Idioma Preferido",
+        cbVehicleLabel: "Vehículo (Año, Marca, Modelo)",
+        cbVehiclePh: "2018 Honda Civic",
+        cbServiceLabel: "Servicio o Problema",
+        cbNotesLabel: "Notas Adicionales (Opcional)",
+        cbNotesPh: "Ruido al frenar, luz de check engine encendida...",
+        cbSubmitBtn: "Solicitar Llamada y Cotización",
+        cbSuccessTitle: "Solicitud Lista para Enviar",
+        cbSuccessBody: "Registramos tus datos para 242 Park Ave. Si necesitas ayuda urgente hoy, llama al (973) 497-7300.",
+        locBadge: "Ubicación del Taller en Newark",
+        locTitle: "Visita a Felito & Brothers",
+        locSub: "Llega directo a Park Ave en Newark para diagnósticos, frenos, suspensión, cambios de aceite y presupuestos al instante.",
+        locAddrLabel: "Dirección",
+        locDirections: "Abrir en Google Maps",
+        locPhoneLabel: "Teléfono del Taller",
+        locHoursLabel: "Horario",
+        hoursMonFri: "Lun – Vie",
+        hoursSat: "Sábado",
+        hoursSun: "Domingo",
+        hoursClosed: "Cerrado",
+        locLangNote: "English • Español • Português",
+        callNowBtn: "Llamar al Taller",
+        footerRights: "Reparación Automotriz y Diagnóstico",
+        zones: {
+          front_engine: {
+            name: "Motor Delantero y Enfriamiento",
+            service: "Diagnóstico de Motor y Fluidos",
+            desc: "Escaneo de check engine, bandas, mangueras, revisión de batería/alternador y cambio de aceite o refrigerante."
+          },
+          front_brakes: {
+            name: "Frenos Delanteros y Maza",
+            service: "Balatas, Discos y Rodamientos Delanteros",
+            desc: "Revisión de grosor de balatas, desgaste de discos, cáliper y rodamientos para un frenado seguro."
+          },
+          undercarriage: {
+            name: "Suspensión, Escape y Elevador",
+            service: "Reparación de Suspensión y Escape",
+            desc: "Revisa horquillas, amortiguadores/struts, terminales, soportes de escape y fugas en el elevador de dos postes."
+          },
+          rear_axle: {
+            name: "Suspensión Trasera y Eje",
+            service: "Frenos Traseros, Amortiguadores y Alineación",
+            desc: "Inspecciona frenos traseros, amortiguadores y desgaste irregular de llantas por desalineación."
+          },
+          cabin_electrical: {
+            name: "Cabina, A/C y Sistema Eléctrico",
+            service: "Servicio de A/C, Luces y Eléctrico",
+            desc: "Atiende flujo de aire y enfriamiento del A/C, testigos del tablero, interruptores y consumo eléctrico."
+          }
+        },
+        symptoms: [
+          { id: "squeal", label: "Chillido o roce al frenar", zone: "front_brakes", service: "Brake Pads & Rotors" },
+          { id: "cel", label: "Check engine o ralentí inestable", zone: "front_engine", service: "Check Engine Diagnostics" },
+          { id: "clunk", label: "Golpeteo o jalón en baches", zone: "undercarriage", service: "Suspension & Steering" },
+          { id: "oil_due", label: "Cambio de aceite o fuga de líquido", zone: "front_engine", service: "Full Synthetic Oil Change" },
+          { id: "no_ac", label: "A/C débil o falla eléctrica", zone: "cabin_electrical", service: "A/C & Electrical Repair" },
+          { id: "rear_thud", label: "Rebote trasero o llantas gastadas", zone: "rear_axle", service: "Shocks, Struts & Tires" }
+        ],
+        services: [
+          {
+            id: "diagnostics",
+            title: "Check Engine y Diagnóstico",
+            priceFrom: "Desde $65",
+            tag: "Más Pedido",
+            desc: "Lectura de códigos, pruebas en vivo de sensores y explicación clara de la falla antes de reparar."
+          },
+          {
+            id: "brakes",
+            title: "Frenos, Balatas, Discos y Líquido",
+            priceFrom: "Desde $189",
+            tag: "Seguridad Vial",
+            desc: "Balatas de calidad, discos nuevos o rectificados, servicio a cáliper y revisión de líquido de frenos."
+          },
+          {
+            id: "oil",
+            title: "Cambio de Aceite e Inspección",
+            priceFrom: "Desde $59",
+            tag: "Mantenimiento",
+            desc: "Aceite y filtro nuevos más revisión visual de llantas, bandas, limpiaparabrisas y niveles."
+          },
+          {
+            id: "suspension",
+            title: "Suspensión, Struts y Horquillas",
+            priceFrom: "Desde $145",
+            tag: "Estabilidad",
+            desc: "Corrige struts, amortiguadores, rótulas y bujes gastados para mejorar el manejo en Newark."
+          },
+          {
+            id: "ac_elec",
+            title: "A/C, Batería y Reparación Eléctrica",
+            priceFrom: "Desde $85",
+            tag: "Clima y Carga",
+            desc: "Diagnostica carga de batería, marcha, fusibles, luces y enfriamiento del aire acondicionado."
+          },
+          {
+            id: "exhaust_tires",
+            title: "Escape, Amortiguadores y Llantas",
+            priceFrom: "Desde $75",
+            tag: "En Elevador",
+            desc: "Repara fugas o soportes de escape, componentes traseros, rotación y presión de llantas."
+          }
+        ]
+      },
+      pt: {
+        brandSub: "Oficina Mecânica em Newark",
+        langLabel: "Idioma",
+        heroBadge: "242 Park Ave, Newark, NJ • Diagnóstico no Mesmo Dia",
+        heroTitlePart1: "Reparos Honestos Para o Seu",
+        heroTitleAccent: "Dia a Dia",
+        heroTitlePart2: "Rodar Bem.",
+        heroSub: "Escolha um sintoma ou toque em um ponto de inspeção no elevador 3D para ver o que a Felito & Brothers verifica.",
+        heroCtaPrimary: "Pedir Retorno",
+        heroCtaSecondary: "Explorar Baía 3D",
+        statLiftTitle: "Elevador 360°",
+        statLiftSub: "5 pontos de inspeção",
+        statLangTitle: "Bilíngue e PT",
+        statLangSub: "Atendimento EN • ES • PT",
+        statHoursTitle: "Seg–Sáb Aberto",
+        statHoursSub: "242 Park Ave, Newark",
+        symptomHeading: "O que o seu carro está fazendo agora?",
+        symptomSub: "Toque em um sintoma para destacar o ponto 3D correspondente e o serviço indicado.",
+        clearSymptomBtn: "Limpar filtro",
+        bayBadge: "Baía de Elevação 3D",
+        bayTitle: "Sedã 360° e Elevador de Duas Colunas",
+        bayHint: "Arraste na horizontal para girar 360° • Toque em um pino para inspecionar",
+        modeOrbit: "Girar",
+        modeInspect: "Inspeção",
+        spinOn: "Auto-Giro: Ligado",
+        spinOff: "Auto-Giro: Desligado",
+        layerAll: "Todas as Zonas",
+        layerUnderbody: "Chassi e Elevador",
+        layerEngine: "Motor e Dianteira",
+        layerCabin: "Freios e Rodas",
+        selectedZoneLabel: "Zona de Inspeção Ativa",
+        recommendedServiceLabel: "Serviço Recomendado",
+        inspectPinCta: "Pedir Orçamento Desta Zona",
+        quickPinsLabel: "Ir Para Ponto de Inspeção",
+        servicesHeading: "Principais Serviços da Oficina",
+        servicesSub: "Passe ou toque nos cartões para efeito 3D; selecione um serviço para preencher o pedido de retorno.",
+        selectServiceBtn: "Selecionar Para Retorno",
+        reviewsBadge: "Confiança em Newark",
+        reviewsHeading: "Aprovado por Motoristas de Newark",
+        reviewsSub: "Avaliação de 4,2 ★ em mais de 196 avaliações no Google por diagnósticos claros, experiência prática e preços justos.",
+        reviewsCountText: "196+ Avaliações no Google • 242 Park Ave",
+        reviewsExpText: "Anos de experiência prática em Newark",
+        reviewsCard1Title: "Diagnósticos Claros e Diretos",
+        reviewsCard1Body: "Motoristas destacam explicações objetivas sobre o que exige atenção imediata e o que pode esperar, sem pressão.",
+        reviewsCard1Tag: "Atendimento Honesto",
+        reviewsCard2Title: "Equipe com Experiência Prática",
+        reviewsCard2Body: "Mecânicos experientes cuidando de carros do dia a dia, freios, suspensão, troca de óleo e falhas elétricas.",
+        reviewsCard2Tag: "Experiência Comprovada",
+        reviewsCard3Title: "Preços Justos e Boa Ajuda",
+        reviewsCard3Body: "Clientes da região voltam por soluções práticas, orçamentos justos e atendimento em inglês, espanhol e português.",
+        reviewsCard3Tag: "Foco no Motorista",
+        cbBadge: "Retorno Rápido da Oficina",
+        cbTitle: "Solicite um Retorno ou Orçamento",
+        cbSub: "Informe seu nome, telefone e veículo. Nossa equipe em Newark retorna durante o horário de funcionamento.",
+        cbNameLabel: "Seu Nome",
+        cbNamePh: "Lucas Ferreira",
+        cbPhoneLabel: "Telefone",
+        cbPhonePh: "(973) 555-0194",
+        cbLangLabel: "Idioma Preferido",
+        cbVehicleLabel: "Veículo (Ano, Marca, Modelo)",
+        cbVehiclePh: "2018 Honda Civic",
+        cbServiceLabel: "Serviço ou Problema",
+        cbNotesLabel: "Observações Extras (Opcional)",
+        cbNotesPh: "Barulho ao frear, luz de injeção/motor acesa...",
+        cbSubmitBtn: "Pedir Retorno e Orçamento",
+        cbSuccessTitle: "Solicitação Pronta",
+        cbSuccessBody: "Registramos seus dados para 242 Park Ave. Para atendimento urgente hoje, ligue para (973) 497-7300.",
+        locBadge: "Localização da Oficina em Newark",
+        locTitle: "Visite a Felito & Brothers",
+        locSub: "Chegue direto na Park Ave em Newark para diagnósticos, freios, suspensão, troca de óleo e orçamentos no mesmo dia.",
+        locAddrLabel: "Endereço",
+        locDirections: "Abrir no Google Maps",
+        locPhoneLabel: "Telefone da Oficina",
+        locHoursLabel: "Horário",
+        hoursMonFri: "Seg – Sex",
+        hoursSat: "Sábado",
+        hoursSun: "Domingo",
+        hoursClosed: "Fechado",
+        locLangNote: "English • Español • Português",
+        callNowBtn: "Ligar Para a Oficina",
+        footerRights: "Mecânica Automotiva e Diagnóstico",
+        zones: {
+          front_engine: {
+            name: "Motor Dianteiro e Arrefecimento",
+            service: "Diagnóstico de Motor e Fluidos",
+            desc: "Leitura de falhas do motor, correias, mangueiras, teste de bateria/alternador e troca de óleo ou fluido."
+          },
+          front_brakes: {
+            name: "Freios Dianteiros e Cubo",
+            service: "Pastilhas, Discos e Rolamentos Dianteiros",
+            desc: "Verificação de pastilhas, desgaste dos discos, pinças e rolamentos para frenagem segura e silenciosa."
+          },
+          undercarriage: {
+            name: "Suspensão, Escapamento e Elevador",
+            service: "Reparo de Suspensão e Escapamento",
+            desc: "Avalia bandejas, amortecedores/batentes, terminais, suportes de escapamento e vazamentos no elevador."
+          },
+          rear_axle: {
+            name: "Suspensão Traseira e Eixo",
+            service: "Freios Traseiros, Amortecedores e Alinhamento",
+            desc: "Inspeciona freios traseiros, amortecedores e desgaste irregular dos pneus por desalinhamento."
+          },
+          cabin_electrical: {
+            name: "Cabine, Ar-Condicionado e Elétrica",
+            service: "Serviço de A/C, Luzes e Elétrica",
+            desc: "Verifica ventilação e refrigeração do A/C, luzes do painel, comandos elétricos e consumo de bateria."
+          }
+        },
+        symptoms: [
+          { id: "squeal", label: "Chiado ou rangido ao frear", zone: "front_brakes", service: "Brake Pads & Rotors" },
+          { id: "cel", label: "Luz do motor acesa ou marcha lenta falha", zone: "front_engine", service: "Check Engine Diagnostics" },
+          { id: "clunk", label: "Batida seca ou puxando em buracos", zone: "undercarriage", service: "Suspension & Steering" },
+          { id: "oil_due", label: "Troca de óleo ou vazamento de fluido", zone: "front_engine", service: "Full Synthetic Oil Change" },
+          { id: "no_ac", label: "A/C fraco ou falha elétrica", zone: "cabin_electrical", service: "A/C & Electrical Repair" },
+          { id: "rear_thud", label: "Traseira pulando ou pneu gasto torto", zone: "rear_axle", service: "Shocks, Struts & Tires" }
+        ],
+        services: [
+          {
+            id: "diagnostics",
+            title: "Diagnóstico e Luz do Motor",
+            priceFrom: "A partir de $65",
+            tag: "Mais Procurado",
+            desc: "Scanner eletrônico, teste de sensores e explicação clara da causa antes de iniciar o serviço."
+          },
+          {
+            id: "brakes",
+            title: "Pastilhas, Discos e Freios",
+            priceFrom: "A partir de $189",
+            tag: "Segurança",
+            desc: "Pastilhas de qualidade, discos novos ou usinados, limpeza de pinças e checagem do fluido de freio."
+          },
+          {
+            id: "oil",
+            title: "Cambio de Aceite e Inspección",
+            priceFrom: "Desde $59",
+            tag: "Mantenimiento",
+            desc: "Aceite y filtro nuevos más revisión visual de llantas, bandas, limpiaparabrisas y niveles."
+          },
+          {
+            id: "suspension",
+            title: "Suspensión, Struts y Horquillas",
+            priceFrom: "Desde $145",
+            tag: "Estabilidad",
+            desc: "Corrige struts, amortiguadores, rótulas y bujes gastados para mejorar el manejo en Newark."
+          },
+          {
+            id: "ac_elec",
+            title: "A/C, Batería y Reparación Eléctrica",
+            priceFrom: "Desde $85",
+            tag: "Clima y Carga",
+            desc: "Diagnostica carga de batería, marcha, fusibles, luces y enfriamiento del aire acondicionado."
+          },
+          {
+            id: "exhaust_tires",
+            title: "Escape, Amortiguadores y Llantas",
+            priceFrom: "Desde $75",
+            tag: "En Elevador",
+            desc: "Repara fugas o soportes de escape, componentes traseros, rotación y presión de llantas."
+          }
+        ]
+      },
+      pt: {
+        brandSub: "Oficina Mecânica em Newark",
+        langLabel: "Idioma",
+        heroBadge: "242 Park Ave, Newark, NJ • Diagnóstico no Mesmo Dia",
+        heroTitlePart1: "Reparos Honestos Para o Seu",
+        heroTitleAccent: "Dia a Dia",
+        heroTitlePart2: "Rodar Bem.",
+        heroSub: "Escolha um sintoma ou toque em um ponto de inspeção no elevador 3D para ver o que a Felito & Brothers verifica.",
+        heroCtaPrimary: "Pedir Retorno",
+        heroCtaSecondary: "Explorar Baía 3D",
+        statLiftTitle: "Elevador 360°",
+        statLiftSub: "5 pontos de inspeção",
+        statLangTitle: "Bilíngue e PT",
+        statLangSub: "Atendimento EN • ES • PT",
+        statHoursTitle: "Seg–Sáb Aberto",
+        statHoursSub: "242 Park Ave, Newark",
+        symptomHeading: "O que o seu carro está fazendo agora?",
+        symptomSub: "Toque em um sintoma para destacar o ponto 3D correspondente e o serviço indicado.",
+        clearSymptomBtn: "Limpar filtro",
+        bayBadge: "Baía de Elevação 3D",
+        bayTitle: "Sedã 360° e Elevador de Duas Colunas",
+        bayHint: "Arraste na horizontal para girar 360° • Toque em um pino para inspecionar",
+        modeOrbit: "Girar",
+        modeInspect: "Inspeção",
+        spinOn: "Auto-Giro: Ligado",
+        spinOff: "Auto-Giro: Desligado",
+        layerAll: "Todas as Zonas",
+        layerUnderbody: "Chassi e Elevador",
+        layerEngine: "Motor e Dianteira",
+        layerCabin: "Freios e Rodas",
+        selectedZoneLabel: "Zona de Inspeção Ativa",
+        recommendedServiceLabel: "Serviço Recomendado",
+        inspectPinCta: "Pedir Orçamento Desta Zona",
+        quickPinsLabel: "Ir Para Ponto de Inspeção",
+        servicesHeading: "Principais Serviços da Oficina",
+        servicesSub: "Passe ou toque nos cartões para efeito 3D; selecione um serviço para preencher o pedido de retorno.",
+        selectServiceBtn: "Selecionar Para Retorno",
+        reviewsBadge: "Confiança em Newark",
+        reviewsHeading: "Aprovado por Motoristas de Newark",
+        reviewsSub: "Avaliação de 4,2 ★ em mais de 196 avaliações no Google por diagnósticos claros, experiência prática e preços justos.",
+        reviewsCountText: "196+ Avaliações no Google • 242 Park Ave",
+        reviewsExpText: "Anos de experiência prática em Newark",
+        reviewsCard1Title: "Diagnósticos Claros e Diretos",
+        reviewsCard1Body: "Motoristas destacam explicações objetivas sobre o que exige atenção imediata e o que pode esperar, sem pressão.",
+        reviewsCard1Tag: "Atendimento Honesto",
+        reviewsCard2Title: "Equipe com Experiência Prática",
+        reviewsCard2Body: "Mecânicos experientes cuidando de carros do dia a dia, freios, suspensão, troca de óleo e falhas elétricas.",
+        reviewsCard2Tag: "Experiência Comprovada",
+        reviewsCard3Title: "Preços Justos e Boa Ajuda",
+        reviewsCard3Body: "Clientes da região voltam por soluções práticas, orçamentos justos e atendimento em inglês, espanhol e português.",
+        reviewsCard3Tag: "Foco no Motorista",
+        cbBadge: "Retorno Rápido da Oficina",
+        cbTitle: "Solicite um Retorno ou Orçamento",
+        cbSub: "Informe seu nome, telefone e veículo. Nossa equipe em Newark retorna durante o horário de funcionamento.",
+        cbNameLabel: "Seu Nome",
+        cbNamePh: "Lucas Ferreira",
+        cbPhoneLabel: "Telefone",
+        cbPhonePh: "(973) 555-0194",
+        cbLangLabel: "Idioma Preferido",
+        cbVehicleLabel: "Veículo (Ano, Marca, Modelo)",
+        cbVehiclePh: "2018 Honda Civic",
+        cbServiceLabel: "Serviço ou Problema",
+        cbNotesLabel: "Observações Extras (Opcional)",
+        cbNotesPh: "Barulho ao frear, luz de injeção/motor acesa...",
+        cbSubmitBtn: "Pedir Retorno e Orçamento",
+        cbSuccessTitle: "Solicitação Pronta",
+        cbSuccessBody: "Registramos seus dados para 242 Park Ave. Para atendimento urgente hoje, ligue para (973) 497-7300.",
+        locBadge: "Localização da Oficina em Newark",
+        locTitle: "Visite a Felito & Brothers",
+        locSub: "Chegue direto na Park Ave em Newark para diagnósticos, freios, suspensão, troca de óleo e orçamentos no mesmo dia.",
+        locAddrLabel: "Endereço",
+        locDirections: "Abrir no Google Maps",
+        locPhoneLabel: "Telefone da Oficina",
+        locHoursLabel: "Horário",
+        hoursMonFri: "Seg – Sex",
+        hoursSat: "Sábado",
+        hoursSun: "Domingo",
+        hoursClosed: "Fechado",
+        locLangNote: "English • Español • Português",
+        callNowBtn: "Ligar Para a Oficina",
+        footerRights: "Mecânica Automotiva e Diagnóstico",
+        zones: {
+          front_engine: {
+            name: "Motor Dianteiro e Arrefecimento",
+            service: "Diagnóstico de Motor e Fluidos",
+            desc: "Leitura de falhas do motor, correias, mangueiras, teste de bateria/alternador e troca de óleo ou fluido."
+          },
+          front_brakes: {
+            name: "Freios Dianteiros e Cubo",
+            service: "Pastilhas, Discos e Rolamentos Dianteiros",
+            desc: "Verificação de pastilhas, desgaste dos discos, pinças e rolamentos para frenagem segura e silenciosa."
+          },
+          undercarriage: {
+            name: "Suspensão, Escapamento e Elevador",
+            service: "Reparo de Suspensão e Escapamento",
+            desc: "Avalia bandejas, amortecedores/batentes, terminais, suportes de escapamento e vazamentos no elevador."
+          },
+          rear_axle: {
+            name: "Suspensão Traseira e Eixo",
+            service: "Freios Traseiros, Amortecedores e Alinhamento",
+            desc: "Inspeciona freios traseiros, amortecedores e desgaste irregular dos pneus por desalinhamento."
+          },
+          cabin_electrical: {
+            name: "Cabine, Ar-Condicionado e Elétrica",
+            service: "Serviço de A/C, Luzes e Elétrica",
+            desc: "Verifica ventilação e refrigeração do A/C, luzes do painel, comandos elétricos e consumo de bateria."
+          }
+        },
+        symptoms: [
+          { id: "squeal", label: "Chiado ou rangido ao frear", zone: "front_brakes", service: "Brake Pads & Rotors" },
+          { id: "cel", label: "Luz do motor acesa ou marcha lenta falha", zone: "front_engine", service: "Check Engine Diagnostics" },
+          { id: "clunk", label: "Batida seca ou puxando em buracos", zone: "undercarriage", service: "Suspension & Steering" },
+          { id: "oil_due", label: "Troca de óleo ou vazamento de fluido", zone: "front_engine", service: "Full Synthetic Oil Change" },
+          { id: "no_ac", label: "A/C fraco ou falha elétrica", zone: "cabin_electrical", service: "A/C & Electrical Repair" },
+          { id: "rear_thud", label: "Rebote trasero ou pneu gasto torto", zone: "rear_axle", service: "Shocks, Struts & Tires" }
+        ],
+        services: [
+          {
+            id: "diagnostics",
+            title: "Diagnóstico e Luz do Motor",
+            priceFrom: "A partir de $65",
+            tag: "Mais Procurado",
+            desc: "Scanner eletrônico, teste de sensores e explicação clara da causa antes de iniciar o serviço."
+          },
+          {
+            id: "brakes",
+            title: "Pastilhas, Discos e Freios",
+            priceFrom: "A partir de $189",
+            tag: "Segurança",
+            desc: "Pastilhas de qualidade, discos novos ou usinados, limpeza de pinças e checagem do fluido de freio."
+          },
+          {
+            id: "oil",
+            title: "Troca de Óleo e Revisão Visual",
+            priceFrom: "A partir de $59",
+            tag: "Manutenção",
+            desc: "Óleo e filtro novos mais inspeção visual de pneus, correias, palhetas e níveis de fluidos."
+          },
+          {
+            id: "suspension",
+            title: "Suspensão, Amortecedores e Bandejas",
+            priceFrom: "A partir de $145",
+            tag: "Estabilidade",
+            desc: "Corrige amortecedores, pivôs e buchas gastos para manter a direção firme nas ruas de Newark."
+          },
+          {
+            id: "ac_elec",
+            title: "A/C, Bateria e Parte Elétrica",
+            priceFrom: "A partir de $85",
+            tag: "Conforto e Carga",
+            desc: "Diagnostica alternador, bateria, motor de partida, fusíveis, iluminação e ar-condicionado."
+          },
+          {
+            id: "exhaust_tires",
+            title: "Escapamento, Amortecedores e Pneus",
+            priceFrom: "A partir de $75",
+            tag: "No Elevador",
+            desc: "Repara vazamentos e suportes de escapamento, suspensão traseira, rodízio e calibragem."
+          }
+        ]
+      }
+    };
+
+    const PINS_3D = [
+      { id: "front_engine", layer: "engine", x: 0, y: 0.72, z: 1.55, color: "#f59e0b" },
+      { id: "front_brakes", layer: "cabin", x: 0.92, y: 0.36, z: 1.28, color: "#fbbf24" },
+      { id: "undercarriage", layer: "underbody", x: 0, y: 0.24, z: 0.05, color: "#38bdf8" },
+      { id: "rear_axle", layer: "underbody", x: -0.92, y: 0.36, z: -1.24, color: "#38bdf8" },
+      { id: "cabin_electrical", layer: "cabin", x: 0, y: 1.06, z: -0.18, color: "#f97316" }
+    ];
+
+    let currentLang = "en";
+    let activeZoneId = "front_engine";
+    let activeSymptomId = null;
+    let activeLayer = "all";
+    let interactionMode = "orbit";
+    let autoSpin = true;
+
+    let yaw = 0.62;
+    let pitch = 0.34;
+    let isDragging = false;
+    let dragMoved = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let projectedPins = [];
+
+    const canvas = document.getElementById("bayCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function getDict() {
+      return TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    }
+
+    function applyTranslations() {
+      const dict = getDict();
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] !== undefined) {
+          el.setAttribute("placeholder", dict[key]);
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lang") === currentLang;
+        btn.classList.toggle("bg-amber-500", active);
+        btn.classList.toggle("text-slate-950", active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("hover:text-white", !active);
+      });
+
+      renderSymptoms();
+      renderServices();
+      updateActiveZonePanel();
+      updateServiceSelectOptions();
+      updateToggleButtons();
+    }
+
+    function renderSymptoms() {
+      const dict = getDict();
+      const row = document.getElementById("symptomRow");
+      row.innerHTML = "";
+
+      dict.symptoms.forEach((sym) => {
+        const isSelected = activeSymptomId === sym.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition text-left ${
+          isSelected
+            ? "bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/20"
+            : "bg-slate-800/90 text-slate-200 border-slate-700 hover:border-amber-400/60 hover:text-white"
+        }`;
+        btn.textContent = sym.label;
+        btn.addEventListener("click", () => {
+          if (activeSymptomId === sym.id) {
+            activeSymptomId = null;
+          } else {
+            activeSymptomId = sym.id;
+            activeZoneId = sym.zone;
+            focusPinAngle(sym.zone);
+            const selectEl = document.getElementById("cbService");
+            if (selectEl) {
+              const matchingOption = Array.from(selectEl.options).find(
+                (opt) => opt.value === sym.service || opt.dataset.enService === sym.service
+              );
+              if (matchingOption) selectEl.value = matchingOption.value;
+            }
+          }
+          renderSymptoms();
+          updateActiveZonePanel();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function renderServices() {
+      const dict = getDict();
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = "";
+
+      dict.services.forEach((srv, idx) => {
+        const enService = TRANSLATIONS.en.services[idx]?.title || srv.title;
+        const card = document.createElement("div");
+        card.className =
+          "tilt-card rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 p-5 flex flex-col justify-between shadow-lg";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/25">${srv.tag}</span>
+              <span class="text-sm font-bold text-white">${srv.priceFrom}</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">${srv.title}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">${srv.desc}</p>
+          </div>
+          <button type="button" data-service-select="${enService}" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-amber-500 text-slate-100 hover:text-slate-950 font-semibold text-xs sm:text-sm border border-slate-700 hover:border-amber-400 transition">
+            ${dict.selectServiceBtn}
+          </button>
+        `;
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg) translateY(-2px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        });
+
+        card.querySelector("[data-service-select]").addEventListener("click", () => {
+          const selectEl = document.getElementById("cbService");
+          if (selectEl) {
+            selectEl.value = enService;
+          }
+          document.getElementById("callbackSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function updateServiceSelectOptions() {
+      const dict = getDict();
+      const selectEl = document.getElementById("cbService");
+      if (!selectEl) return;
+
+      const currentVal = selectEl.value;
+      selectEl.innerHTML = "";
+
+      dict.services.forEach((srv, idx) => {
+        const enTitle = TRANSLATIONS.en.services[idx]?.title || srv.title;
+        const opt = document.createElement("option");
+        opt.value = enTitle;
+        opt.dataset.enService = enTitle;
+        opt.textContent = `${srv.title} (${srv.priceFrom})`;
+        selectEl.appendChild(opt);
+      });
+
+      if (currentVal && Array.from(selectEl.options).some((o) => o.value === currentVal)) {
+        selectEl.value = currentVal;
+      }
+    }
+
+    function updateActiveZonePanel() {
+      const dict = getDict();
+      const zoneInfo = dict.zones[activeZoneId] || dict.zones.front_engine;
+
+      document.getElementById("activeZoneTitle").textContent = zoneInfo.name;
+      document.getElementById("activeZoneService").textContent = zoneInfo.service;
+      document.getElementById("activeZoneDesc").textContent = zoneInfo.desc;
+
+      const quickRow = document.getElementById("pinQuickRow");
+      quickRow.innerHTML = "";
+
+      PINS_3D.forEach((pin, index) => {
+        const zData = dict.zones[pin.id];
+        const isCurrent = pin.id === activeZoneId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+          isCurrent
+            ? "bg-amber-500 text-slate-950 border-amber-400"
+            : "bg-slate-800/80 text-slate-300 border-slate-700 hover:border-amber-400/50 hover:text-white"
+        }`;
+        btn.textContent = `${index + 1}. ${zData ? zData.name.split(" ")[0] : pin.id}`;
+        btn.addEventListener("click", () => {
+          activeZoneId = pin.id;
+          focusPinAngle(pin.id);
+          updateActiveZonePanel();
+        });
+        quickRow.appendChild(btn);
+      });
+    }
+
+    function focusPinAngle(zoneId) {
+      const pin = PINS_3D.find((p) => p.id === zoneId);
+      if (!pin) return;
+      yaw = Math.atan2(pin.x, pin.z) + 0.45;
+    }
+
+    function updateToggleButtons() {
+      const dict = getDict();
+      const orbitBtn = document.getElementById("modeOrbitBtn");
+      const inspectBtn = document.getElementById("modeInspectBtn");
+      const spinBtn = document.getElementById("spinToggleBtn");
+
+      orbitBtn.textContent = dict.modeOrbit;
+      inspectBtn.textContent = dict.modeInspect;
+      spinBtn.textContent = autoSpin ? dict.spinOn : dict.spinOff;
+
+      orbitBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+        interactionMode === "orbit"
+          ? "bg-amber-500 text-slate-950"
+          : "bg-slate-800 text-slate-300 border border-slate-700 hover:text-white"
+      }`;
+
+      inspectBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+        interactionMode === "inspect"
+          ? "bg-amber-500 text-slate-950"
+          : "bg-slate-800 text-slate-300 border border-slate-700 hover:text-white"
+      }`;
+
+      spinBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+        autoSpin
+          ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/40"
+          : "bg-slate-800 text-slate-400 border-slate-700"
+      }`;
+
+      document.querySelectorAll(".layer-btn").forEach((btn) => {
+        const layer = btn.getAttribute("data-layer");
+        const active = layer === activeLayer;
+        btn.classList.toggle("bg-amber-500/20", active);
+        btn.classList.toggle("text-amber-300", active);
+        btn.classList.toggle("border-amber-400/50", active);
+        btn.classList.toggle("bg-slate-800/70", !active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("border-slate-700", !active);
+      });
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(300, Math.floor(rect.width));
+      const height = Math.max(320, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+              canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { width, height };
+    }
+
+    function project3D(x, y, z, width, height) {
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const rx = x * cosY + z * sinY;
+      const rz = -x * sinY + z * cosY;
+
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+      const ry = y * cosP - rz * sinP;
+      const depth = y * sinP + rz * cosP + 6.4;
+
+      const fov = Math.min(width, height) * 0.92;
+      const scale = fov / Math.max(1.8, depth);
+      const sx = width * 0.5 + rx * scale;
+      const sy = height * 0.56 - ry * scale;
+
+      return { sx, sy, depth, scale };
+    }
+
+    function drawPoly3D(points3D, fillStyle, strokeStyle, width, height, lineWidth = 1.2) {
+      const projected = points3D.map(([x, y, z]) => project3D(x, y, z, width, height));
+      ctx.beginPath();
+      projected.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.sx, pt.sy);
+        else ctx.lineTo(pt.sx, pt.sy);
+      });
+      ctx.closePath();
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (strokeStyle) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    }
+
+    function drawBox3D(cx, cy, cz, sx, sy, sz, colors, width, height) {
+      const hx = sx * 0.5;
+      const hy = sy * 0.5;
+      const hz = sz * 0.5;
+
+      const v = [
+        [cx - hx, cy - hy, cz - hz], // 0 back-bottom-left
+        [cx + hx, cy - hy, cz - hz], // 1 back-bottom-right
+        [cx + hx, cy + hy, cz - hz], // 2 back-top-right
+        [cx - hx, cy + hy, cz - hz], // 3 back-top-left
+        [cx - hx, cy - hy, cz + hz], // 4 front-bottom-left
+        [cx + hx, cy - hy, cz + hz], // 5 front-bottom-right
+        [cx + hx, cy + hy, cz + hz], // 6 front-top-right
+        [cx - hx, cy + hy, cz + hz]  // 7 front-top-left
+      ];
+
+      const faces = [
+        { idx: [0, 1, 2, 3], c: colors.back || "#1e293b" },
+        { idx: [4, 5, 6, 7], c: colors.front || "#334155" },
+        { idx: [0, 3, 7, 4], c: colors.left || "#273549" },
+        { idx: [1, 2, 6, 5], c: colors.right || "#273549" },
+        { idx: [3, 2, 6, 7], c: colors.top || "#475569" },
+        { idx: [0, 1, 5, 4], c: colors.bottom || "#0f172a" }
+      ];
+
+      const sorted = faces
+        .map((f) => {
+          const avgDepth =
+            f.idx.reduce((sum, i) => sum + project3D(v[i][0], v[i][1], v[i][2], width, height).depth, 0) / 4;
+          return { ...f, avgDepth };
+        })
+        .sort((a, b) => b.avgDepth - a.avgDepth);
+
+      sorted.forEach((f) => {
+        drawPoly3D(
+          f.idx.map((i) => v[i]),
+                    f.c,
+          colors.stroke || "rgba(148, 163, 184, 0.25)",
+          width,
+          height,
+          1
+        );
+      });
+    }
+
+    function drawWheel3D(wx, wy, wz, width, height) {
+      drawBox3D(
+        wx,
+        wy,
+        wz,
+        0.28,
+        0.64,
+        0.64,
+        {
+          front: "#0f172a",
+          back: "#0f172a",
+          left: "#1e293b",
+          right: "#1e293b",
+          top: "#334155",
+          bottom: "#090d16",
+          stroke: "rgba(148,163,184,0.3)"
+        },
+        width,
+        height
+      );
+
+      const hubPt = project3D(wx + (wx >= 0 ? 0.15 : -0.15), wy, wz, width, height);
+      ctx.beginPath();
+      ctx.arc(hubPt.sx, hubPt.sy, Math.max(2.5, 6.2 * hubPt.scale * 0.14), 0, Math.PI * 2);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fill();
+    }
+
+    function renderBay3D() {
+      const { width, height } = resizeCanvas();
+      ctx.clearRect(0, 0, width, height);
+
+      const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.35, 20, width * 0.5, height * 0.5, Math.max(width, height) * 0.72);
+      bgGrad.addColorStop(0, "#1e293b");
+      bgGrad.addColorStop(0.65, "#0f172a");
+      bgGrad.addColorStop(1, "#020617");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.10)";
+      ctx.lineWidth = 1;
+      for (let gx = -3.5; gx <= 3.5; gx += 0.7) {
+        const p1 = project3D(gx, -0.35, -3.2, width, height);
+        const p2 = project3D(gx, -0.35, 3.2, width, height);
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.stroke();
+      }
+      for (let gz = -3.2; gz <= 3.2; gz += 0.8) {
+        const p1 = project3D(-3.5, -0.35, gz, width, height);
+        const p2 = project3D(3.5, -0.35, gz, width, height);
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.stroke();
+      }
+
+      const postAlpha = activeLayer === "underbody" || activeLayer === "all" ? 1 : 0.35;
+      const postTone = postAlpha > 0.5 ? "#f59e0b" : "#92400e";
+      drawBox3D(-1.38, 0.82, 
+       0.05, 0.22, 2.35, 0.24, {
+        front: postTone,
+        back: "#b45309",
+        left: "#d97706",
+        right: "#fbbf24",
+        top: "#fcd34d",
+        bottom: "#451a03"
+      }, width, height);
+      drawBox3D(1.38, 0.82, 0.05, 0.22, 2.35, 0.24, {
+        front: postTone,
+        back: "#b45309",
+        left: "#d97706",
+        right: "#fbbf24",
+        top: "#fcd34d",
+        bottom: "#451a03"
+      }, width, height);
+
+      drawBox3D(-0.88, 0.14, 0.92, 0.95, 0.09, 0.12, { top: "#f59e0b", front: "#b45309", right: "#d97706", left: "#78350f" }, width, height);
+      drawBox3D(0.88, 0.14, 0.92, 0.95, 0.09, 0.12, { top: "#f59e0b", front: "#b45309", right: "#d97706", left: "#78350f" }, width, height);
+      drawBox3D(-0.88, 0.14, -0.88, 0.95, 0.09, 0.12, { top: "#f59e0b", front: "#b45309", right: "#d97706", left: "#78350f" }, width, height);
+      drawBox3D(0.88, 0.14, -0.88, 0.95, 0.09, 0.12, { top: "#f59e0b", front: "#b45309", right: "#d97706", left: "#78350f" }, width, height);
+
+      drawBox3D(0, 0.44, 0, 1.66, 0.42, 3.85, {
+        top: "#475569",
+        front: "#64748b",
+        back: "#334155",
+        left: "#3b495e",
+        right: "#4b5b73",
+        bottom: "#1e293b"
+      }, width, height);
+
+      drawBox3D(0, 0.72, 1.12, 1.54, 0.18, 1.28, {
+        top: "#64748b",
+        front: "#475569",
+        back: "#334155",
+        left: "#475569",
+        right: "#52637a"
+      }, width, height);
+
+      drawBox3D(0, 0.95, -0.18, 1.44, 0.34, 1.65, {
+        top: "#334155",
+        front: "#38bdf8",
+        back: "#38bdf8",
+        left: "#1e293b",
+        right: "#334155"
+      }, width, height);
+
+      drawBox3D(0, 1.15, -0.22, 1.38, 0.08, 1.36, {
+        top: "#64748b",
+        front: "#475569",
+        back: "#334155",
+        left: "#475569",
+        right: "#52637a"
+      }, width, height);
+
+      drawWheel3D(-0.86, 0.34, 1.25, width, height);
+      drawWheel3D(0.86, 0.34, 1.25, width, height);
+      drawWheel3D(-0.86, 0.34, -1.22, width, height);
+      drawWheel3D(0.86, 0.34, -1.22, width, height);
+
+      projectedPins = PINS_3D.map((pin, idx) => {
+        const pt = project3D(pin.x, pin.y, pin.z, width, height);
+        const matchesLayer = activeLayer === "all" || pin.layer === activeLayer;
+        const isSelected = pin.id === activeZoneId;
+        return { ...pin, index: idx, sx: pt.sx, sy: pt.sy, depth: pt.depth, scale: pt.scale, matchesLayer, isSelected };
+      }).sort((a, b) => b.depth - a.depth);
+
+      projectedPins.forEach((pin) => {
+        const radius = pin.isSelected ? 14 : 11;
+        const alpha = pin.matchesLayer ? 1 : 0.28;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        if (pin.isSelected) {
+          ctx.beginPath();
+          ctx.arc(pin.sx, pin.sy, radius + 6, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(pin.sx, pin.sy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = pin.isSelected ? "#f59e0b" : "#0f172a";
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = pin.isSelected ? "#fef08a" : pin.color;
+        ctx.stroke();
+
+        ctx.fillStyle = pin.isSelected ? "#0f172a" : "#f8fafc";
+        ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(pin.index + 1), pin.sx, pin.sy + 0.5);
+
+        ctx.restore();
+      });
+
+      if (autoSpin && !isDragging) {
+        yaw += 0.0045;
+      }
+
+      requestAnimationFrame(renderBay3D);
+    }
+
+    function pickPinAt(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      let best = null;
+      let bestDist = 26;
+      for (const pin of projectedPins) {
+        if (!pin.matchesLayer) continue;
+        const dist = Math.hypot(pin.sx - x, pin.sy - y);
+        if (dist <= bestDist) {
+          bestDist = dist;
+          best = pin;
+        }
+      }
+      return best;
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      dragMoved = false;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      canvas.setPointerCapture?.(e.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      const hitPin = pickPinAt(e.clientX, e.clientY);
+      canvas.style.cursor = hitPin ? "pointer" : isDragging ? "grabbing" : "grab";
+
+      if (!isDragging) return;
+      const dx = e.clientX - lastPointerX;
+      const dy = e.clientY - lastPointerY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) {
+        dragMoved = true;
+      }
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+
+      yaw += dx * 0.0085;
+      pitch = Math.max(-0.15, Math.min(0.92, pitch + dy * 0.006));
+    });
+
+    canvas.addEventListener("pointerup", (e) => {
+      const hitPin = pickPinAt(e.clientX, e.clientY);
+      if (hitPin && (!dragMoved || interactionMode === "inspect")) {
+        activeZoneId = hitPin.id;
+        updateActiveZonePanel();
+      }
+      isDragging = false;
+    });
+
+    canvas.addEventListener("pointercancel", () => {
+      isDragging = false;
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.getAttribute("data-lang") || "en";
+        applyTranslations();
+      });
+    });
+
+    document.getElementById("clearSymptomBtn")?.addEventListener("click", () => {
+      activeSymptomId = null;
+      renderSymptoms();
+    });
+
+    document.getElementById("modeOrbitBtn")?.addEventListener("click", () => {
+      interactionMode = "orbit";
+      updateToggleButtons();
+    });
+
+    document.getElementById("modeInspectBtn")?.addEventListener("click", () => {
+      interactionMode = "inspect";
+      autoSpin = false;
+      updateToggleButtons();
+    });
+
+    document.getElementById("spinToggleBtn")?.addEventListener("click", () => {
+      autoSpin = !autoSpin;
+      updateToggleButtons();
+    });
+
+    document.querySelectorAll(".layer-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLayer = btn.getAttribute("data-layer") || "all";
+        updateToggleButtons();
+      });
+    });
+
+    document.getElementById("inspectPinCta")?.addEventListener("click", () => {
+      const dict = getDict();
+      const zone = dict.zones[activeZoneId];
+      const notesEl = document.getElementById("cbNotes");
+      if (zone && notesEl && !notesEl.value.trim()) {
+        notesEl.value = `${zone.name} — ${zone.service}`;
+      }
+      document.getElementById("callbackSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("callbackForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cbName")?.value.trim() || "";
+      const phone = document.getElementById("cbPhone")?.value.trim() || "";
+      const lang = document.getElementById("cbLang")?.value || currentLang.toUpperCase();
+      const vehicle = document.getElementById("cbVehicle")?.value.trim() || "";
+      const service = document.getElementById("cbService")?.value || "";
+      const notes = document.getElementById("cbNotes")?.value.trim() || "";
+
+      const summary = [
+        name ? `Name: ${name}` : "",
+        phone ? `Phone: ${phone}` : "",
+        `Lang: ${lang}`,
+        vehicle ? `Vehicle: ${vehicle}` : "",
+        service ? `Service: ${service}` : "",
+        notes ? `Notes: ${notes}` : ""
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
+      const statusBox = document.getElementById("cbStatus");
+      const summaryEl = document.getElementById("cbSummaryText");
+      if (statusBox && summaryEl) {
+        summaryEl.textContent = summary;
+        statusBox.classList.remove("hidden");
+      }
+    });
+
+    applyTranslations();
+    renderBay3D();
+  </script>
+</body>
+</html>
+
+      
+          
+          
+   
+             
